@@ -3,37 +3,72 @@
 
   <url>
     <loc>https://storeprofitcalc.com/</loc>
-    <lastmod>2026-02-28</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
     <loc>https://storeprofitcalc.com/dropshipping-profit-formula.html</loc>
-    <lastmod>2026-02-28</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://storeprofitcalc.com/shopify-profit-margin-guide.html</loc>
-    <lastmod>2026-02-28</lastmod>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://storeprofitcalc.com/tiktok-shop-profit-margin-guide.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://storeprofitcalc.com/amazon-fba-profit-margin-guide.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://storeprofitcalc.com/break-even-roas-guide.html</loc>
-    <lastmod>2026-02-28</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
     <loc>https://storeprofitcalc.com/dropshipping-pricing-strategy.html</loc>
-    <lastmod>2026-02-28</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://storeprofitcalc.com/about.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://storeprofitcalc.com/privacy-policy.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
+  <url>
+    <loc>https://storeprofitcalc.com/contact.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
   </url>
 
 </urlset>

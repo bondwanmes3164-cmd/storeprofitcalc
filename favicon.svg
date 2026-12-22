@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Store Profit Calc">
+  <rect width="32" height="32" rx="8" fill="#0f766e"/>
+  <path d="M8 21.5V18h3.2v3.5H8zm6.4 0V13h3.2v8.5h-3.2zM20.8 21.5V9H24v12.5h-3.2z" fill="#ecfdf8"/>
+  <path d="M8 15.2 13.2 11l4.1 2.6L24 8.4" fill="none" stroke="#99f6e4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

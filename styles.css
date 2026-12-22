@@ -110,6 +110,96 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  position: relative;
+}
+
+.nav-end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.lang-switch,
+.currency-switch {
+  position: relative;
+}
+
+.lang-btn,
+.currency-switch select {
+  appearance: none;
+  height: 36px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.lang-btn {
+  min-width: 52px;
+  padding: 0 10px;
+}
+
+.currency-switch select {
+  min-width: 92px;
+  padding: 0 28px 0 10px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 14px) 15px, calc(100% - 9px) 15px;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.lang-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  min-width: 180px;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  z-index: 60;
+}
+
+.lang-menu[hidden] {
+  display: none;
+}
+
+.lang-menu button {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: 8px;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.lang-menu button:hover,
+.lang-menu button[aria-selected="true"] {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .brand {
@@ -382,6 +472,10 @@ a:hover {
   margin-bottom: 18px;
 }
 
+.panel-head .currency-switch {
+  flex: 0 0 auto;
+}
+
 .panel-head h2 {
   margin: 0;
   font-size: 16px;
@@ -456,7 +550,7 @@ a:hover {
 }
 
 .input-wrap.has-prefix input {
-  padding-left: 28px;
+  padding-left: 36px;
 }
 
 .input-wrap.has-suffix input {
@@ -867,7 +961,7 @@ a:hover {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-columns: 1.3fr 1fr 1.1fr 0.9fr;
   gap: 24px;
 }
 
@@ -1007,8 +1101,8 @@ a:hover {
   .nav-links {
     display: none;
     position: absolute;
-    left: 16px;
-    right: 16px;
+    left: 0;
+    right: 0;
     top: calc(var(--nav-h) - 4px);
     padding: 10px;
     background: var(--surface);
@@ -1017,6 +1111,27 @@ a:hover {
     box-shadow: var(--shadow);
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .brand-name {
+    max-width: 42vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .platform-tab {
+    font-size: 13px;
+    padding: 10px 6px;
+    white-space: normal;
+    line-height: 1.25;
+  }
+
+  .kpi .label,
+  .legend .name,
+  .hero h1,
+  .lede {
+    overflow-wrap: anywhere;
   }
 
   .nav-links.is-open {

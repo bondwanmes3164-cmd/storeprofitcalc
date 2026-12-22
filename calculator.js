@@ -70,8 +70,18 @@
     "otherCost"
   ];
 
+  const CURRENCIES = {
+    USD: { symbol: "$", decimals: 2 },
+    EUR: { symbol: "€", decimals: 2 },
+    GBP: { symbol: "£", decimals: 2 },
+    JPY: { symbol: "¥", decimals: 0 },
+    CAD: { symbol: "C$", decimals: 2 },
+    AUD: { symbol: "A$", decimals: 2 }
+  };
+
   const state = {
-    platform: "shopify"
+    platform: "shopify",
+    currency: "USD"
   };
 
   const els = {};
@@ -85,9 +95,46 @@
     return Number.isFinite(value) ? Math.max(0, value) : 0;
   }
 
+  function t(key) {
+    return window.SPC_I18N ? window.SPC_I18N.t(key) : key;
+  }
+
+  function currencyMeta() {
+    return CURRENCIES[state.currency] || CURRENCIES.USD;
+  }
+
   function money(value) {
+    const meta = currencyMeta();
     const sign = value < 0 ? "-" : "";
-    return sign + "$" + Math.abs(value).toFixed(2);
+    const amount = meta.decimals === 0 ? Math.round(Math.abs(value)) : Math.abs(value);
+    return sign + meta.symbol + amount.toFixed(meta.decimals);
+  }
+
+  function readCurrency() {
+    try {
+      const saved = localStorage.getItem("spc-currency");
+      if (saved && CURRENCIES[saved]) return saved;
+    } catch (error) {}
+    return "USD";
+  }
+
+  function applyCurrencyChrome() {
+    const symbol = currencyMeta().symbol;
+    document.querySelectorAll("[data-currency-symbol]").forEach(function (node) {
+      node.textContent = symbol;
+    });
+    const select = $("currencySelect");
+    if (select) select.value = state.currency;
+  }
+
+  function setCurrency(code) {
+    if (!CURRENCIES[code]) return;
+    state.currency = code;
+    try {
+      localStorage.setItem("spc-currency", code);
+    } catch (error) {}
+    applyCurrencyChrome();
+    render();
   }
 
   function pct(value) {
@@ -162,12 +209,12 @@
 
   function health(result) {
     if (result.effectiveProfit <= 0 || result.price <= 0) {
-      return { key: "loss", label: "Loss" };
+      return { key: "loss", label: t("health.loss") };
     }
     if (result.effectiveMargin < 20) {
-      return { key: "thin", label: "Thin" };
+      return { key: "thin", label: t("health.thin") };
     }
-    return { key: "healthy", label: "Healthy" };
+    return { key: "healthy", label: t("health.healthy") };
   }
 
   function setText(id, value) {
@@ -236,9 +283,7 @@
     setText("feesValue", money(result.fees));
     setText(
       "roasHint",
-      result.breakEvenRoas === null
-        ? "Gross profit before ads is $0 or negative, so paid ads cannot break even."
-        : "Selling price ÷ gross profit before ads."
+      result.breakEvenRoas === null ? t("kpi.roasHintNa") : t("kpi.roasHint")
     );
 
     renderBar(result);
@@ -267,7 +312,7 @@
       block.classList.toggle("is-active", block.getAttribute("data-fee-fields") === platform);
     });
     const label = $("platformFeeLabel");
-    if (label) label.textContent = PLATFORMS[platform].label + " fees";
+    if (label) label.textContent = PLATFORMS[platform].label + " " + t("fee.suffix");
     applyDefaults(platform, preserveShared);
     render();
   }
@@ -277,21 +322,21 @@
     const roas =
       result.breakEvenRoas === null ? "N/A" : result.breakEvenRoas.toFixed(2) + "x";
     return [
-      "StoreProfitCalc summary — " + platform,
-      "Selling price: " + money(result.price),
-      "Product / COGS: " + money(result.cogs),
-      "Shipping: " + money(result.shipping),
-      "Platform / payment fees: " + money(result.fees),
-      "Ad cost / CPA: " + money(result.ads),
-      "Other cost: " + money(result.other),
-      "Return rate: " + pct(result.returnRate * 100),
-      "Gross profit: " + money(result.grossProfit),
-      "Net profit per order: " + money(result.netProfit),
-      "Profit margin: " + pct(result.margin),
-      "ROI: " + pct(result.roi),
-      "Break-even ROAS: " + roas,
-      "Return loss: " + money(result.returnLoss),
-      "Effective profit after returns: " + money(result.effectiveProfit)
+      "StoreProfitCalc summary — " + platform + " (" + state.currency + ")",
+      t("label.sellingPrice") + ": " + money(result.price),
+      t("label.productCost") + ": " + money(result.cogs),
+      t("label.shippingCost") + ": " + money(result.shipping),
+      t("legend.fees") + ": " + money(result.fees),
+      t("label.adCost") + ": " + money(result.ads),
+      t("label.otherCost") + ": " + money(result.other),
+      t("label.returnRate") + ": " + pct(result.returnRate * 100),
+      t("kpi.gross") + ": " + money(result.grossProfit),
+      t("kpi.netProfit") + ": " + money(result.netProfit),
+      t("kpi.margin") + ": " + pct(result.margin),
+      t("kpi.roi") + ": " + pct(result.roi),
+      t("kpi.roas") + ": " + roas,
+      t("legend.returns") + ": " + money(result.returnLoss),
+      t("kpi.effective") + ": " + money(result.effectiveProfit)
     ].join("\n");
   }
 
@@ -310,16 +355,16 @@
         document.execCommand("copy");
         area.remove();
       }
-      button.textContent = "Copied";
+      button.textContent = t("btn.copied");
       button.classList.add("btn-copied");
       window.setTimeout(function () {
-        button.textContent = "Copy Summary";
+        button.textContent = t("btn.copy");
         button.classList.remove("btn-copied");
       }, 1600);
     } catch (error) {
-      button.textContent = "Copy failed";
+      button.textContent = t("btn.copyFailed");
       window.setTimeout(function () {
-        button.textContent = "Copy Summary";
+        button.textContent = t("btn.copy");
       }, 1600);
     }
   }
@@ -340,18 +385,40 @@
     });
 
     $("copySummaryBtn").addEventListener("click", copySummary);
+
+    const currencySelect = $("currencySelect");
+    if (currencySelect) {
+      currencySelect.addEventListener("change", function () {
+        setCurrency(currencySelect.value);
+      });
+    }
+
+    window.addEventListener("spc:langchange", function () {
+      const copyBtn = $("copySummaryBtn");
+      if (copyBtn && !copyBtn.classList.contains("btn-copied")) {
+        copyBtn.textContent = t("btn.copy");
+      }
+      const label = $("platformFeeLabel");
+      if (label) label.textContent = PLATFORMS[state.platform].label + " " + t("fee.suffix");
+      render();
+    });
   }
 
   function init() {
     if (!$("sellingPrice")) return;
+    state.currency = readCurrency();
     bind();
+    applyCurrencyChrome();
     setPlatform("shopify", { preserveShared: false });
   }
 
   window.StoreProfitCalc = {
     calculate: calculate,
     setPlatform: setPlatform,
-    platforms: PLATFORMS
+    setCurrency: setCurrency,
+    money: money,
+    platforms: PLATFORMS,
+    currencies: CURRENCIES
   };
 
   if (document.readyState === "loading") {

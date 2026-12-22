@@ -591,6 +591,10 @@ a:hover {
   animation: fadeSlide 0.22s ease;
 }
 
+.fee-fields .fee-note {
+  grid-column: 1 / -1;
+}
+
 .actions {
   display: flex;
   gap: 10px;

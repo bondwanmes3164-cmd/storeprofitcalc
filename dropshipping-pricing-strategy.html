@@ -101,26 +101,29 @@
       <p data-i18n="pricing.p1">Pricing is one of the biggest reasons dropshipping stores fail. Set it too low and you lose money. Set it too high and you kill conversion rate.</p>
       <p data-i18n-html="pricing.p2">If you want to test different pricing scenarios instantly, use the <a href="/">profit calculator</a>.</p>
 
-      <h2 data-i18n="pricing.h2.cost">Step 1: Know Your Total Cost</h2>
-      <p data-i18n="pricing.p.cost">Before choosing a selling price, you must calculate your full cost per order:</p>
-      <p class="formula" data-i18n="pricing.eq.cost">Total Cost = Product Cost + Shipping + Transaction Fees + Advertising Cost</p>
-      <p data-i18n="pricing.p.costNote">If you don’t include advertising cost, your pricing will be dangerously inaccurate. Also include the fixed payment fee, such as Shopify’s $0.30 per order.</p>
+      <h2 data-i18n="pricing.h2.cost">Step 1: Separate Fixed Cost and Percentage Fees</h2>
+      <p data-i18n="pricing.p.cost">Before choosing a selling price, split costs into a fixed amount per order and a percentage charged on the selling price:</p>
+      <p class="formula" data-i18n="pricing.eq.cost">Fixed cost per order = Product Cost + Shipping + fixed per-order fees + Advertising Cost (CPA)</p>
+      <p data-i18n="pricing.p.costNote">Fixed per-order fees include charges such as Shopify’s $0.30. If you leave out advertising cost, the price will be dangerously inaccurate.</p>
+      <p data-i18n="pricing.p.percent">Percentage fee rate = the platform or payment percentage charged on the selling price.</p>
 
       <h2 data-i18n="pricing.h2.margin">Step 2: Decide Your Target Profit Margin</h2>
-      <p data-i18n="pricing.p.margin">Most profitable dropshipping stores aim for:</p>
+      <p data-i18n="pricing.p.margin">Use the same margin bands as the other guides:</p>
       <ul>
-        <li data-i18n-html="pricing.li.margin1"><strong>20%–30%</strong> net margin (sustainable)</li>
-        <li data-i18n-html="pricing.li.margin2"><strong>30%+</strong> for aggressive scaling</li>
+        <li data-i18n-html="pricing.li.low"><strong>Under 10%</strong> — Very low, difficult to scale</li>
+        <li data-i18n-html="pricing.li.thin"><strong>10%–20%</strong> — Thin margin, leaves little room for rising ad costs</li>
+        <li data-i18n-html="pricing.li.healthy"><strong>20%–30%</strong> — Healthy and sustainable</li>
+        <li data-i18n-html="pricing.li.strong"><strong>30%+</strong> — Strong scaling potential</li>
       </ul>
       <p data-i18n-html="pricing.p.marginGuide">If you're unsure what margin is healthy, read the <a href="/shopify-profit-margin-guide.html">Shopify Profit Margin Guide</a>.</p>
 
       <h2 data-i18n="pricing.h2.price">Step 3: Calculate Required Selling Price</h2>
-      <p data-i18n="pricing.p.price">A simple starting formula, before percentage fees, is:</p>
-      <p class="formula" data-i18n="pricing.eq.price">Selling Price = Total Cost ÷ (1 − Target Margin)</p>
+      <p data-i18n="pricing.p.price">Because percentage fees rise with price, required selling price is:</p>
+      <p class="formula" data-i18n="pricing.eq.price">Required Selling Price = Fixed cost per order ÷ (1 − Target Margin − Percentage fee rate)</p>
       <h3 data-i18n="pricing.h3.example">Example</h3>
-      <p data-i18n="pricing.p.example1">If total cost is $25 and you want 25% margin:</p>
-      <p data-i18n="pricing.p.example2">Selling Price = 25 ÷ (1 − 0.25) = 25 ÷ 0.75 = $33.33</p>
-      <p data-i18n="pricing.p.example3">Because payment fees are usually a percentage of price, treat this as a first pass. Then enter the candidate price into the calculator and adjust until net margin and break-even ROAS look acceptable.</p>
+      <p data-i18n="pricing.p.example1">Fixed cost per order is $25, including CPA and the $0.30 fixed fee. The percentage fee is 2.9% and the target net margin is 25%:</p>
+      <p data-i18n="pricing.p.example2">Selling Price = 25 ÷ (1 − 0.25 − 0.029) = 25 ÷ 0.721 = $34.67</p>
+      <p data-i18n="pricing.p.example3">Enter the candidate price into the calculator and adjust until net margin and break-even ROAS look acceptable. When the buyer pays shipping, or a platform charges percentage fees on shipping, the calculator is the check.</p>
 
       <h2 data-i18n="pricing.h2.strategies">Common Pricing Strategies</h2>
       <h3 data-i18n="pricing.h3.markup">2x or 3x Markup Method</h3>

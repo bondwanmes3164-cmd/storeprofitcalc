@@ -130,7 +130,11 @@
       "footer.contact": "Contact",
       "footer.disclaimer": "Estimates only — verify current platform fees before you price or scale ads.",
       "cta.try": "Try the Calculator",
-      "related.title": "Related Guides"
+      "related.title": "Related Guides",
+      "crumb.guide": "Guide",
+      "crumb.company": "Company",
+      "page.title": "E-commerce Profit Calculator for Shopify, TikTok Shop, Amazon FBA & Etsy | Store Profit Calc",
+      "page.description": "Free e-commerce profit calculator. Estimate net profit, margin, ROI, and break-even ROAS for Shopify, TikTok Shop, Amazon FBA, and Etsy with editable fee presets."
     },
     zh: {
       "skip.calculator": "跳到计算器",
@@ -259,7 +263,11 @@
       "footer.contact": "联系",
       "footer.disclaimer": "结果仅为估算 — 定价或加大广告投放前请核实当前平台费用。",
       "cta.try": "试用计算器",
-      "related.title": "相关指南"
+      "related.title": "相关指南",
+      "crumb.guide": "指南",
+      "crumb.company": "公司",
+      "page.title": "适用于 Shopify、TikTok Shop、Amazon FBA 和 Etsy 的电商利润计算器 | Store Profit Calc",
+      "page.description": "免费电商利润计算器。可估算 Shopify、TikTok Shop、Amazon FBA 和 Etsy 的净利润、利润率、ROI 和盈亏平衡 ROAS，费用预设可编辑。"
     },
     es: {
       "skip.calculator": "Saltar a la calculadora",
@@ -388,7 +396,11 @@
       "footer.contact": "Contacto",
       "footer.disclaimer": "Solo estimaciones — verifica las tarifas actuales antes de fijar precios o escalar anuncios.",
       "cta.try": "Probar la calculadora",
-      "related.title": "Guías relacionadas"
+      "related.title": "Guías relacionadas",
+      "crumb.guide": "Guía",
+      "crumb.company": "Empresa",
+      "page.title": "Calculadora de beneficio ecommerce para Shopify, TikTok Shop, Amazon FBA y Etsy | Store Profit Calc",
+      "page.description": "Calculadora gratuita de beneficio ecommerce. Estima beneficio neto, margen, ROI y ROAS de equilibrio para Shopify, TikTok Shop, Amazon FBA y Etsy con tarifas editables."
     },
     de: {
       "skip.calculator": "Zum Rechner springen",
@@ -517,7 +529,11 @@
       "footer.contact": "Kontakt",
       "footer.disclaimer": "Nur Schätzungen — prüfe aktuelle Plattformgebühren, bevor du Preise setzt oder Werbung skalierst.",
       "cta.try": "Rechner testen",
-      "related.title": "Verwandte Leitfäden"
+      "related.title": "Verwandte Leitfäden",
+      "crumb.guide": "Leitfaden",
+      "crumb.company": "Unternehmen",
+      "page.title": "E-Commerce-Gewinnrechner für Shopify, TikTok Shop, Amazon FBA und Etsy | Store Profit Calc",
+      "page.description": "Kostenloser E-Commerce-Gewinnrechner. Schätze Nettogewinn, Marge, ROI und Break-even-ROAS für Shopify, TikTok Shop, Amazon FBA und Etsy mit editierbaren Gebührenvorgaben."
     },
     ja: {
       "skip.calculator": "計算機へスキップ",
@@ -646,11 +662,16 @@
       "footer.contact": "お問い合わせ",
       "footer.disclaimer": "数値は見積もりです。価格設定や広告拡大の前に最新のプラットフォーム手数料を確認してください。",
       "cta.try": "計算機を試す",
-      "related.title": "関連ガイド"
+      "related.title": "関連ガイド",
+      "crumb.guide": "ガイド",
+      "crumb.company": "サイト情報",
+      "page.title": "Shopify、TikTok Shop、Amazon FBA、Etsy向けEC利益計算機 | Store Profit Calc",
+      "page.description": "無料のEC利益計算機。Shopify、TikTok Shop、Amazon FBA、Etsyの純利益、利益率、ROI、損益分岐ROASを、編集可能な手数料プリセットで見積もれます。"
     }
   };
 
   const htmlLang = { en: "en", zh: "zh-CN", es: "es", de: "de", ja: "ja" };
+  const nativeNames = { en: "English", zh: "简体中文", es: "Español", de: "Deutsch", ja: "日本語" };
 
   function readLang() {
     try {
@@ -662,26 +683,61 @@
 
   let current = readLang();
 
-  function t(key) {
+  function lookup(key) {
     const table = dict[current] || dict.en;
-    return table[key] || dict.en[key] || key;
+    if (table && table[key]) return table[key];
+    if (dict.en && dict.en[key]) return dict.en[key];
+    return null;
+  }
+
+  function t(key) {
+    return lookup(key) || key;
+  }
+
+  function applyMeta() {
+    const title = lookup("page.title");
+    if (title) document.title = title;
+    const description = lookup("page.description");
+    if (description) {
+      const meta = document.querySelector('meta[name="description"]');
+      if (meta) meta.setAttribute("content", description);
+    }
   }
 
   function apply() {
     document.documentElement.lang = htmlLang[current] || "en";
     document.querySelectorAll("[data-i18n]").forEach(function (node) {
-      node.textContent = t(node.getAttribute("data-i18n"));
+      const value = lookup(node.getAttribute("data-i18n"));
+      if (value != null) node.textContent = value;
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function (node) {
+      const value = lookup(node.getAttribute("data-i18n-html"));
+      if (value != null) node.innerHTML = value;
     });
     document.querySelectorAll("[data-i18n-aria]").forEach(function (node) {
-      node.setAttribute("aria-label", t(node.getAttribute("data-i18n-aria")));
+      const value = lookup(node.getAttribute("data-i18n-aria"));
+      if (value != null) node.setAttribute("aria-label", value);
     });
+    applyMeta();
     const currentLabel = document.querySelector("[data-lang-current]");
-    if (currentLabel) currentLabel.textContent = current.toUpperCase();
+    if (currentLabel) currentLabel.textContent = nativeNames[current] || current.toUpperCase();
     document.querySelectorAll("[data-lang]").forEach(function (btn) {
       btn.setAttribute("aria-selected", btn.getAttribute("data-lang") === current ? "true" : "false");
     });
     updateFooterYear();
     window.dispatchEvent(new CustomEvent("spc:langchange", { detail: { lang: current } }));
+  }
+
+  function register(pageDict) {
+    if (!pageDict) return;
+    LANGS.forEach(function (lang) {
+      if (!pageDict[lang]) return;
+      dict[lang] = dict[lang] || {};
+      Object.keys(pageDict[lang]).forEach(function (key) {
+        dict[lang][key] = pageDict[lang][key];
+      });
+    });
+    if (document.readyState !== "loading") apply();
   }
 
   function setLang(lang) {
@@ -704,6 +760,7 @@
     t: t,
     apply: apply,
     setLang: setLang,
+    register: register,
     getLang: function () {
       return current;
     },

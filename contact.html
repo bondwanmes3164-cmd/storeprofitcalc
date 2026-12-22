@@ -3,6 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      try {
+        var map = { en: "en", zh: "zh-CN", es: "es", de: "de", ja: "ja" };
+        var lang = localStorage.getItem("spc-lang");
+        if (map[lang]) document.documentElement.lang = map[lang];
+      } catch (error) {}
+    })();
+  </script>
   <title>Contact | Store Profit Calc</title>
   <meta name="description" content="Contact Store Profit Calc with calculator feedback, guide corrections, or partnership inquiries.">
   <link rel="canonical" href="https://storeprofitcalc.com/contact.html">
@@ -71,22 +80,22 @@
 
   <main>
     <section class="article-hero article">
-      <p class="eyebrow">Company</p>
-      <h1>Contact</h1>
-      <p class="lede">Send feedback about the calculator, a guide correction, or a partnership inquiry.</p>
+      <p class="eyebrow" data-i18n="crumb.company">Company</p>
+      <h1 data-i18n="contact.h1">Contact</h1>
+      <p class="lede" data-i18n="contact.lede">Send feedback about the calculator, a guide correction, or a partnership inquiry.</p>
     </section>
     <article class="article card article-card" id="article">
-      <p>Store Profit Calc does not publish a personal name, phone number, or street address on this page.</p>
-      <h2>Email</h2>
+      <p data-i18n="contact.p1">Store Profit Calc does not publish a personal name, phone number, or street address on this page.</p>
+      <h2 data-i18n="contact.h2.email">Email</h2>
       <!-- TODO: replace with your contact email -->
-      <p>A contact email will be listed here. Until then, please use this placeholder rather than a guessed address.</p>
-      <h2>What to include</h2>
+      <p data-i18n="contact.p.email">A contact email will be listed here. Until then, please use this placeholder rather than a guessed address.</p>
+      <h2 data-i18n="contact.h2.include">What to include</h2>
       <ul>
-        <li>The page URL</li>
-        <li>The platform tab or guide you were using</li>
-        <li>The numbers or wording that look wrong</li>
+        <li data-i18n="contact.li.url">The page URL</li>
+        <li data-i18n="contact.li.context">The platform tab or guide you were using</li>
+        <li data-i18n="contact.li.issue">The numbers or wording that look wrong</li>
       </ul>
-      <p>Fee questions should also be checked against your seller dashboard, because platform rates change.</p>
+      <p data-i18n="contact.p.fees">Fee questions should also be checked against your seller dashboard, because platform rates change.</p>
     </article>
   </main>
 
@@ -130,6 +139,7 @@
     <div class="wrap footer-copy"><span data-footer-year>© 2026–2027 Store Profit Calc</span>. <span data-i18n="footer.disclaimer">Estimates only — verify current platform fees before you price or scale ads.</span></div>
   </footer>
   <script src="/i18n.js"></script>
+  <script src="/i18n/contact.js"></script>
   <script src="/site.js"></script>
 </body>
 </html>

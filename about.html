@@ -3,6 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      try {
+        var map = { en: "en", zh: "zh-CN", es: "es", de: "de", ja: "ja" };
+        var lang = localStorage.getItem("spc-lang");
+        if (map[lang]) document.documentElement.lang = map[lang];
+      } catch (error) {}
+    })();
+  </script>
   <title>About Store Profit Calc</title>
   <meta name="description" content="Learn what Store Profit Calc does, how the profit formulas work, and why platform fees in the calculator are estimates.">
   <link rel="canonical" href="https://storeprofitcalc.com/about.html">
@@ -71,23 +80,23 @@
 
   <main>
     <section class="article-hero article">
-      <p class="eyebrow">Company</p>
-      <h1>About Store Profit Calc</h1>
-      <p class="lede">Store Profit Calc is a free, browser-based calculator for estimating ecommerce profit after product cost, shipping, platform fees, ads, and returns.</p>
+      <p class="eyebrow" data-i18n="crumb.company">Company</p>
+      <h1 data-i18n="about.h1">About Store Profit Calc</h1>
+      <p class="lede" data-i18n="about.lede">Store Profit Calc is a free, browser-based calculator for estimating ecommerce profit after product cost, shipping, platform fees, ads, and returns.</p>
     </section>
     <article class="article card article-card" id="article">
-      <h2>What this site does</h2>
-      <p>The calculator models one order at a time for Shopify, TikTok Shop, Amazon FBA, and Etsy. You can edit every fee field, then review gross profit, net profit, margin, ROI, break-even ROAS, and effective profit after a return rate.</p>
-      <p>The guides explain the same formulas in plain language so you can check the calculator against your own spreadsheet.</p>
-      <h2>Formula methodology</h2>
-      <p class="formula">Gross Profit = Selling Price − COGS − Shipping − Platform Fees − Other Cost</p>
-      <p class="formula">Net Profit = Gross Profit − Ad Cost / CPA</p>
-      <p class="formula">Break-Even ROAS = Selling Price ÷ Gross Profit before ads</p>
-      <p>Profit margin is net profit divided by selling price. ROI uses effective profit after returns divided by total cost. If gross profit before ads is zero or negative, break-even ROAS is shown as N/A.</p>
-      <h2>Fees are estimates</h2>
-      <p>Default fee presets are typical starter rates, not a live feed from Shopify, TikTok Shop, Amazon, or Etsy. Category, plan, country, size tier, and promotions can change the amount you actually pay. Confirm current fees in your seller dashboard before you price a product or scale ads.</p>
-      <h2>No account required</h2>
-      <p>Calculations run in your browser. The site does not require a login to use the calculator.</p>
+      <h2 data-i18n="about.h2.what">What this site does</h2>
+      <p data-i18n="about.p.what1">The calculator models one order at a time for Shopify, TikTok Shop, Amazon FBA, and Etsy. You can edit every fee field, then review gross profit, net profit, margin, ROI, break-even ROAS, and effective profit after a return rate.</p>
+      <p data-i18n="about.p.what2">The guides explain the same formulas in plain language so you can check the calculator against your own spreadsheet.</p>
+      <h2 data-i18n="about.h2.formula">Formula methodology</h2>
+      <p class="formula" data-i18n="about.eq.gross">Gross Profit = Selling Price − COGS − Shipping − Platform Fees − Other Cost</p>
+      <p class="formula" data-i18n="about.eq.net">Net Profit = Gross Profit − Ad Cost / CPA</p>
+      <p class="formula" data-i18n="about.eq.roas">Break-Even ROAS = Selling Price ÷ Gross Profit before ads</p>
+      <p data-i18n="about.p.formula">Profit margin is net profit divided by selling price. ROI uses effective profit after returns divided by total cost. If gross profit before ads is zero or negative, break-even ROAS is shown as N/A.</p>
+      <h2 data-i18n="about.h2.fees">Fees are estimates</h2>
+      <p data-i18n="about.p.fees">Default fee presets are typical starter rates, not a live feed from Shopify, TikTok Shop, Amazon, or Etsy. Category, plan, country, size tier, and promotions can change the amount you actually pay. Confirm current fees in your seller dashboard before you price a product or scale ads.</p>
+      <h2 data-i18n="about.h2.account">No account required</h2>
+      <p data-i18n="about.p.account">Calculations run in your browser. The site does not require a login to use the calculator.</p>
     </article>
   </main>
 
@@ -131,6 +140,7 @@
     <div class="wrap footer-copy"><span data-footer-year>© 2026–2027 Store Profit Calc</span>. <span data-i18n="footer.disclaimer">Estimates only — verify current platform fees before you price or scale ads.</span></div>
   </footer>
   <script src="/i18n.js"></script>
+  <script src="/i18n/about.js"></script>
   <script src="/site.js"></script>
 </body>
 </html>

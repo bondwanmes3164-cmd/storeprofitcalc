@@ -141,7 +141,9 @@ a:hover {
 
 .lang-btn {
   min-width: 52px;
+  max-width: 46vw;
   padding: 0 10px;
+  white-space: nowrap;
 }
 
 .currency-switch select {
@@ -1038,6 +1040,14 @@ a:hover {
 .article li {
   color: var(--ink-2);
   font-size: 16.5px;
+  overflow-wrap: anywhere;
+}
+
+.article h1,
+.article h2,
+.article h3,
+.formula {
+  overflow-wrap: anywhere;
 }
 
 .article ul {

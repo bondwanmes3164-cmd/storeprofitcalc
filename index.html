@@ -3,6 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      try {
+        var map = { en: "en", zh: "zh-CN", es: "es", de: "de", ja: "ja" };
+        var lang = localStorage.getItem("spc-lang");
+        if (map[lang]) document.documentElement.lang = map[lang];
+      } catch (error) {}
+    })();
+  </script>
   <title>E-commerce Profit Calculator for Shopify, TikTok Shop, Amazon FBA &amp; Etsy | Store Profit Calc</title>
   <meta name="description" content="Free e-commerce profit calculator. Estimate net profit, margin, ROI, and break-even ROAS for Shopify, TikTok Shop, Amazon FBA, and Etsy with editable fee presets.">
   <link rel="canonical" href="https://storeprofitcalc.com/">

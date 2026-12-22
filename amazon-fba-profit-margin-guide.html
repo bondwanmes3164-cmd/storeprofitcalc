@@ -3,6 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      try {
+        var map = { en: "en", zh: "zh-CN", es: "es", de: "de", ja: "ja" };
+        var lang = localStorage.getItem("spc-lang");
+        if (map[lang]) document.documentElement.lang = map[lang];
+      } catch (error) {}
+    })();
+  </script>
   <title>Amazon FBA Profit Margin Guide (2027) | Store Profit Calc</title>
   <meta name="description" content="Learn how Amazon FBA referral fees, fulfillment fees, storage, returns, PPC ACoS, and break-even ROAS affect 2027 profit margin.">
   <link rel="canonical" href="https://storeprofitcalc.com/amazon-fba-profit-margin-guide.html">
@@ -83,55 +92,55 @@
 
   <main>
     <section class="article-hero article">
-      <p class="eyebrow">Guide</p>
-      <h1>Amazon FBA Profit Margin: Fees, Storage, and PPC in 2027</h1>
-      <p class="lede">FBA can simplify fulfillment, but referral fees, pick-and-pack fees, storage, returns, and PPC decide whether a SKU is actually profitable.</p>
+      <p class="eyebrow" data-i18n="crumb.guide">Guide</p>
+      <h1 data-i18n="amazon.h1">Amazon FBA Profit Margin: Fees, Storage, and PPC in 2027</h1>
+      <p class="lede" data-i18n="amazon.lede">FBA can simplify fulfillment, but referral fees, pick-and-pack fees, storage, returns, and PPC decide whether a SKU is actually profitable.</p>
     </section>
 
     <article class="article card article-card" id="article">
-      <p>Amazon FBA profit is not the difference between selling price and supplier cost. A complete 2027 model includes the referral fee, the FBA fulfillment fee, inbound shipping, storage, returns, and advertising.</p>
-      <p>Use the <a href="/">Store Profit Calc calculator</a>, switch to the Amazon FBA tab, and replace the default referral and fulfillment fees with the rates for your size tier and category.</p>
+      <p data-i18n="amazon.p1">Amazon FBA profit is not the difference between selling price and supplier cost. A complete 2027 model includes the referral fee, the FBA fulfillment fee, inbound shipping, storage, returns, and advertising.</p>
+      <p data-i18n-html="amazon.p2">Use the <a href="/">Store Profit Calc calculator</a>, switch to the Amazon FBA tab, and replace the default referral and fulfillment fees with the rates for your size tier and category.</p>
 
-      <h2>Amazon Referral Fees</h2>
-      <p>Most Amazon categories charge a referral fee of about 15% of the total sales price, often with a $0.30 minimum. Some categories are lower, such as many electronics, while others are higher. The calculator defaults to 15% and applies a $0.30 minimum when a price is entered.</p>
-      <p>Always confirm the current referral table for your category in Seller Central. Then edit the referral percentage in the calculator.</p>
+      <h2 data-i18n="amazon.h2.referral">Amazon Referral Fees</h2>
+      <p data-i18n="amazon.p.referral1">Most Amazon categories charge a referral fee of about 15% of the total sales price, often with a $0.30 minimum. Some categories are lower, such as many electronics, while others are higher. The calculator defaults to 15% and applies a $0.30 minimum when a price is entered.</p>
+      <p data-i18n="amazon.p.referral2">Always confirm the current referral table for your category in Seller Central. Then edit the referral percentage in the calculator.</p>
 
-      <h2>FBA Fulfillment Fees</h2>
-      <p>The FBA fulfillment fee is a per-unit charge based on size tier, shipping weight, and sometimes price band. A small standard item can cost several dollars to fulfill, and peak-season or fuel surcharges can raise the billed amount above the printed rate card.</p>
-      <p>Enter your current per-unit fulfillment fee in the FBA fulfillment fee field. For inbound freight to Amazon, use Shipping Cost.</p>
+      <h2 data-i18n="amazon.h2.fba">FBA Fulfillment Fees</h2>
+      <p data-i18n="amazon.p.fba1">The FBA fulfillment fee is a per-unit charge based on size tier, shipping weight, and sometimes price band. A small standard item can cost several dollars to fulfill, and peak-season or fuel surcharges can raise the billed amount above the printed rate card.</p>
+      <p data-i18n="amazon.p.fba2">Enter your current per-unit fulfillment fee in the FBA fulfillment fee field. For inbound freight to Amazon, use Shipping Cost.</p>
 
-      <h2>Storage and Return Impact</h2>
-      <p>Monthly storage is not a per-order fee, but slow inventory still reduces margin. Divide expected monthly storage by expected monthly units and add that amount to Other Cost if you want a per-order view.</p>
-      <p>Returns can erase the sale while leaving fulfillment, inbound, and advertising costs behind. Enter a return rate to estimate expected return loss. Unsellable returns may also mean the product cost is not recovered.</p>
+      <h2 data-i18n="amazon.h2.storage">Storage and Return Impact</h2>
+      <p data-i18n="amazon.p.storage1">Monthly storage is not a per-order fee, but slow inventory still reduces margin. Divide expected monthly storage by expected monthly units and add that amount to Other Cost if you want a per-order view.</p>
+      <p data-i18n="amazon.p.storage2">Returns can erase the sale while leaving fulfillment, inbound, and advertising costs behind. Enter a return rate to estimate expected return loss. Unsellable returns may also mean the product cost is not recovered.</p>
 
-      <h2>PPC ACoS and Break-Even ROAS</h2>
-      <p>Amazon PPC is often discussed as ACoS, advertising cost divided by ad sales. Break-even ROAS is the inverse view: how much revenue you need per ad dollar before the order stops contributing profit.</p>
-      <p class="formula">Break-Even ROAS = Selling Price ÷ Gross Profit before ads</p>
-      <p>If you prefer ACoS, break-even ACoS is approximately the contribution margin before ads. A SKU with 30% gross margin before ads can usually tolerate about 30% ACoS before PPC consumes the contribution.</p>
+      <h2 data-i18n="amazon.h2.ppc">PPC ACoS and Break-Even ROAS</h2>
+      <p data-i18n="amazon.p.ppc1">Amazon PPC is often discussed as ACoS, advertising cost divided by ad sales. Break-even ROAS is the inverse view: how much revenue you need per ad dollar before the order stops contributing profit.</p>
+      <p class="formula" data-i18n="amazon.formula.roas">Break-Even ROAS = Selling Price ÷ Gross Profit before ads</p>
+      <p data-i18n="amazon.p.ppc2">If you prefer ACoS, break-even ACoS is approximately the contribution margin before ads. A SKU with 30% gross margin before ads can usually tolerate about 30% ACoS before PPC consumes the contribution.</p>
 
-      <h3>Example</h3>
-      <p>Selling price: $39<br>
+      <h3 data-i18n="amazon.h3.example">Example</h3>
+      <p data-i18n-html="amazon.example.inputs">Selling price: $39<br>
       Product cost: $12<br>
       Inbound shipping: $1.50<br>
       Referral fee (15%): $5.85<br>
       FBA fulfillment fee: $3.96<br>
       PPC cost per sale: $10</p>
-      <p>Gross profit before ads = 39 − 12 − 1.50 − 5.85 − 3.96 = $15.69</p>
-      <p>Break-even ROAS = 39 ÷ 15.69 = 2.49</p>
-      <p>Net profit = 15.69 − 10 = $5.69, or about 14.6% margin before returns and storage.</p>
+      <p data-i18n="amazon.example.gross">Gross profit before ads = 39 − 12 − 1.50 − 5.85 − 3.96 = $15.69</p>
+      <p data-i18n="amazon.example.roas">Break-even ROAS = 39 ÷ 15.69 = 2.49</p>
+      <p data-i18n="amazon.example.net">Net profit = 15.69 − 10 = $5.69, or about 14.6% margin before returns and storage.</p>
 
-      <h2>How to Improve FBA Margin</h2>
+      <h2 data-i18n="amazon.h2.improve">How to Improve FBA Margin</h2>
       <ul>
-        <li>Confirm size tier and packaging to avoid oversized fulfillment fees</li>
-        <li>Reduce inbound cost per unit with better carton planning</li>
-        <li>Cut aged inventory that creates storage drag</li>
-        <li>Pause PPC targets that sit below break-even ROAS</li>
+        <li data-i18n="amazon.li.improve1">Confirm size tier and packaging to avoid oversized fulfillment fees</li>
+        <li data-i18n="amazon.li.improve2">Reduce inbound cost per unit with better carton planning</li>
+        <li data-i18n="amazon.li.improve3">Cut aged inventory that creates storage drag</li>
+        <li data-i18n="amazon.li.improve4">Pause PPC targets that sit below break-even ROAS</li>
       </ul>
 
       <div class="cta-band">
         <div>
           <h2 data-i18n="cta.try">Try the Calculator</h2>
-          <p>Open the Amazon FBA tab, enter your referral and fulfillment fees, and check live margin and break-even ROAS.</p>
+          <p data-i18n="amazon.cta">Open the Amazon FBA tab, enter your referral and fulfillment fees, and check live margin and break-even ROAS.</p>
         </div>
         <a class="btn btn-primary" href="/#calculator" data-i18n="cta.try">Try the Calculator</a>
       </div>
@@ -162,8 +171,8 @@
         </div>
       </section>
 
-      <h2>Final Thoughts</h2>
-      <p>A 2027 FBA SKU is profitable only after referral fees, fulfillment, storage, returns, and PPC. Model those costs before you reorder inventory or raise ad budgets.</p>
+      <h2 data-i18n="amazon.h2.final">Final Thoughts</h2>
+      <p data-i18n="amazon.p.final">A 2027 FBA SKU is profitable only after referral fees, fulfillment, storage, returns, and PPC. Model those costs before you reorder inventory or raise ad budgets.</p>
     </article>
   </main>
 
@@ -207,6 +216,7 @@
     <div class="wrap footer-copy"><span data-footer-year>© 2026–2027 Store Profit Calc</span>. <span data-i18n="footer.disclaimer">Estimates only — verify current platform fees before you price or scale ads.</span></div>
   </footer>
   <script src="/i18n.js"></script>
+  <script src="/i18n/amazon-fba-profit-margin-guide.js"></script>
   <script src="/site.js"></script>
 </body>
 </html>

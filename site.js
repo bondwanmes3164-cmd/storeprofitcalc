@@ -1,4 +1,12 @@
 (function () {
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  if (!document.querySelector('script[src="/_vercel/insights/script.js"]')) {
+    const analytics = document.createElement("script");
+    analytics.defer = true;
+    analytics.src = "/_vercel/insights/script.js";
+    document.head.appendChild(analytics);
+  }
+
   const toggle = document.querySelector("[data-menu-toggle]");
   const nav = document.querySelector("[data-nav-links]");
   const dropBtn = document.querySelector("[data-guides-toggle]");

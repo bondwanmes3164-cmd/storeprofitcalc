@@ -1,131 +1,495 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shopify Profit Calculator | Store Profit Calc</title>
-    <meta name="description" content="Free Shopify profit calculator. Calculate net profit, margin and ROI for your ecommerce store instantly.">
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f5f7fa;
-            padding: 40px;
-            max-width: 600px;
-            margin: auto;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-commerce Profit Calculator for Shopify, TikTok Shop, Amazon FBA &amp; Etsy | Store Profit Calc</title>
+  <meta name="description" content="Free e-commerce profit calculator. Estimate net profit, margin, ROI, and break-even ROAS for Shopify, TikTok Shop, Amazon FBA, and Etsy with editable fee presets.">
+  <link rel="canonical" href="https://storeprofitcalc.com/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0f766e">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Store Profit Calc">
+  <meta property="og:title" content="E-commerce Profit Calculator | Store Profit Calc">
+  <meta property="og:description" content="Calculate net profit, margin, ROI, and break-even ROAS for Shopify, TikTok Shop, Amazon FBA, and Etsy.">
+  <meta property="og:url" content="https://storeprofitcalc.com/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="E-commerce Profit Calculator | Store Profit Calc">
+  <meta name="twitter:description" content="Calculate net profit, margin, ROI, and break-even ROAS for Shopify, TikTok Shop, Amazon FBA, and Etsy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Store Profit Calc",
+    "url": "https://storeprofitcalc.com/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free e-commerce profit calculator for Shopify, TikTok Shop, Amazon FBA, and Etsy. Estimate net profit, margin, ROI, break-even ROAS, and profit after returns."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which platforms does this calculator support?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Store Profit Calc supports Shopify, TikTok Shop, Amazon FBA, and Etsy. Each platform loads editable fee presets, including Shopify’s 2.9% + $0.30 payment fee."
         }
-        h1 {
-            text-align: center;
+      },
+      {
+        "@type": "Question",
+        "name": "How is break-even ROAS calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Break-even ROAS equals selling price divided by gross profit before ads. If gross profit before ads is zero or negative, the calculator shows N/A because ads cannot break even."
         }
-        .card {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      },
+      {
+        "@type": "Question",
+        "name": "Does the calculator include return and refund losses?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Enter a return or refund rate to estimate expected return loss as a share of selling price, then review effective profit after returns."
         }
-        input {
-            width: 100%;
-            padding: 10px;
-            margin: 8px 0;
-            border-radius: 5px;
-            border: 1px solid #ccc;
+      },
+      {
+        "@type": "Question",
+        "name": "Are the default platform fees exact?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Defaults are typical US starter rates and every fee field is editable. Confirm current rates in your Shopify, TikTok Shop, Amazon, or Etsy seller dashboard before making pricing decisions."
         }
-        button {
-            width: 100%;
-            padding: 12px;
-            background: black;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
+      },
+      {
+        "@type": "Question",
+        "name": "What is a healthy profit margin?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "This calculator marks effective margin of 20% or higher as Healthy, a positive margin under 20% as Thin, and zero or negative profit as Loss. Your target can vary by niche and ad costs."
         }
-        .result {
-            margin-top: 20px;
-            font-weight: bold;
-        }
-    </style>
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#calculator">Skip to calculator</a>
 
-<h1>Shopify Profit Calculator</h1>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="/">
+        <img class="brand-mark" src="/favicon.svg" width="32" height="32" alt="">
+        <span class="brand-name">Store Profit <span>Calc</span></span>
+      </a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open menu">
+        <span></span>
+      </button>
+      <nav class="nav-links" data-nav-links aria-label="Primary">
+        <a href="/#calculator" aria-current="page">Calculator</a>
+        <div class="nav-drop">
+          <button class="nav-drop-btn" type="button" data-guides-toggle aria-expanded="false" aria-controls="guides-menu">
+            Guides
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-menu" id="guides-menu" data-guides-menu hidden>
+            <a href="/shopify-profit-margin-guide.html">Shopify Profit Margin Guide</a>
+            <a href="/dropshipping-profit-formula.html">Dropshipping Profit Formula</a>
+            <a href="/break-even-roas-guide.html">Break-Even ROAS Guide</a>
+            <a href="/dropshipping-pricing-strategy.html">Dropshipping Pricing Strategy</a>
+          </div>
+        </div>
+        <a class="nav-cta" href="/#calculator">Open calculator</a>
+      </nav>
+    </div>
+  </header>
 
-<div class="card">
+  <main id="main">
+    <section class="hero wrap">
+      <p class="eyebrow">Free e-commerce profit calculator</p>
+      <h1>See the profit left after fees, ads, and returns.</h1>
+      <p class="lede">Model a single order for Shopify, TikTok Shop, Amazon FBA, or Etsy. Edit every fee, then read net profit, margin, ROI, and break-even ROAS in real time.</p>
+      <div class="hero-meta">
+        <span class="chip">No signup</span>
+        <span class="chip">Runs in your browser</span>
+        <span class="chip">Editable fee presets</span>
+      </div>
+    </section>
 
-    <label>Product Cost ($)</label>
-    <input type="number" id="productCost" placeholder="e.g. 10">
+    <section class="wrap" id="calculator">
+      <div class="platform-tabs" role="tablist" aria-label="E-commerce platform">
+        <button class="platform-tab" type="button" role="tab" data-platform-tab="shopify" aria-selected="true">Shopify</button>
+        <button class="platform-tab" type="button" role="tab" data-platform-tab="tiktok" aria-selected="false">TikTok Shop</button>
+        <button class="platform-tab" type="button" role="tab" data-platform-tab="amazon" aria-selected="false">Amazon FBA</button>
+        <button class="platform-tab" type="button" role="tab" data-platform-tab="etsy" aria-selected="false">Etsy</button>
+      </div>
 
-    <label>Shipping Cost ($)</label>
-    <input type="number" id="shippingCost" placeholder="e.g. 5">
+      <div class="calc-layout">
+        <form class="card panel" id="calcForm" autocomplete="off">
+          <div class="panel-head">
+            <div>
+              <h2>Order inputs</h2>
+              <p>Results update as you type. Switch platforms to load that channel’s fee fields.</p>
+            </div>
+          </div>
 
-    <label>Selling Price ($)</label>
-    <input type="number" id="sellingPrice" placeholder="e.g. 39">
+          <div class="field-grid">
+            <div class="field">
+              <label for="sellingPrice">Selling Price ($)</label>
+              <div class="input-wrap has-prefix">
+                <span class="prefix">$</span>
+                <input type="number" id="sellingPrice" min="0" step="0.01" inputmode="decimal">
+              </div>
+            </div>
+            <div class="field">
+              <label for="productCost">Product / COGS Cost ($)</label>
+              <div class="input-wrap has-prefix">
+                <span class="prefix">$</span>
+                <input type="number" id="productCost" min="0" step="0.01" inputmode="decimal">
+              </div>
+            </div>
+            <div class="field">
+              <label for="shippingCost">Shipping Cost ($)</label>
+              <div class="input-wrap has-prefix">
+                <span class="prefix">$</span>
+                <input type="number" id="shippingCost" min="0" step="0.01" inputmode="decimal">
+              </div>
+            </div>
+            <div class="field">
+              <label for="adCost">Ad Cost / CPA per Sale ($)</label>
+              <div class="input-wrap has-prefix">
+                <span class="prefix">$</span>
+                <input type="number" id="adCost" min="0" step="0.01" inputmode="decimal">
+              </div>
+            </div>
+            <div class="field">
+              <label for="returnRate">Return / Refund Rate (%)</label>
+              <div class="input-wrap has-suffix">
+                <input type="number" id="returnRate" min="0" max="100" step="0.1" inputmode="decimal">
+                <span class="suffix">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="otherCost">Other Cost ($)</label>
+              <div class="input-wrap has-prefix">
+                <span class="prefix">$</span>
+                <input type="number" id="otherCost" min="0" step="0.01" inputmode="decimal">
+              </div>
+            </div>
+          </div>
 
-    <label>Transaction Fee (%)</label>
-    <input type="number" id="transactionFee" placeholder="e.g. 2.9">
+          <div class="fee-block">
+            <h3 id="platformFeeLabel">Shopify fees</h3>
+            <p class="fee-note">Defaults are typical US starter rates. Confirm current fees in your seller dashboard.</p>
 
-    <label>Ad Cost per Sale ($)</label>
-    <input type="number" id="adCost" placeholder="e.g. 15">
+            <div class="field-grid fee-fields is-active" data-fee-fields="shopify">
+              <div class="field">
+                <label for="shopifyFeePercent">Payment / transaction fee (%)</label>
+                <div class="input-wrap has-suffix">
+                  <input type="number" id="shopifyFeePercent" min="0" step="0.01" inputmode="decimal">
+                  <span class="suffix">%</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="shopifyFixedFee">Fixed fee per order ($)</label>
+                <div class="input-wrap has-prefix">
+                  <span class="prefix">$</span>
+                  <input type="number" id="shopifyFixedFee" min="0" step="0.01" inputmode="decimal">
+                </div>
+              </div>
+            </div>
 
-    <button onclick="calculate()">Calculate Profit</button>
+            <div class="field-grid fee-fields" data-fee-fields="tiktok">
+              <div class="field">
+                <label for="tiktokReferralPercent">Referral / commission fee (%)</label>
+                <div class="input-wrap has-suffix">
+                  <input type="number" id="tiktokReferralPercent" min="0" step="0.01" inputmode="decimal">
+                  <span class="suffix">%</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="tiktokAffiliatePercent">Affiliate commission (%)</label>
+                <div class="input-wrap has-suffix">
+                  <input type="number" id="tiktokAffiliatePercent" min="0" step="0.01" inputmode="decimal">
+                  <span class="suffix">%</span>
+                </div>
+              </div>
+              <div class="field span-2">
+                <label for="tiktokFixedFee">Additional fixed fee per order ($)</label>
+                <div class="input-wrap has-prefix">
+                  <span class="prefix">$</span>
+                  <input type="number" id="tiktokFixedFee" min="0" step="0.01" inputmode="decimal">
+                </div>
+              </div>
+            </div>
 
-    <div class="result" id="result"></div>
+            <div class="field-grid fee-fields" data-fee-fields="amazon">
+              <div class="field">
+                <label for="amazonReferralPercent">Referral fee (%)</label>
+                <div class="input-wrap has-suffix">
+                  <input type="number" id="amazonReferralPercent" min="0" step="0.01" inputmode="decimal">
+                  <span class="suffix">%</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="amazonFbaFee">FBA fulfillment fee ($)</label>
+                <div class="input-wrap has-prefix">
+                  <span class="prefix">$</span>
+                  <input type="number" id="amazonFbaFee" min="0" step="0.01" inputmode="decimal">
+                </div>
+              </div>
+            </div>
 
-</div>
-<hr style="margin:40px 0;">
+            <div class="field-grid fee-fields" data-fee-fields="etsy">
+              <div class="field">
+                <label for="etsyTransactionPercent">Transaction fee (%)</label>
+                <div class="input-wrap has-suffix">
+                  <input type="number" id="etsyTransactionPercent" min="0" step="0.01" inputmode="decimal">
+                  <span class="suffix">%</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="etsyPaymentPercent">Payment processing fee (%)</label>
+                <div class="input-wrap has-suffix">
+                  <input type="number" id="etsyPaymentPercent" min="0" step="0.01" inputmode="decimal">
+                  <span class="suffix">%</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="etsyPaymentFixed">Payment processing fixed fee ($)</label>
+                <div class="input-wrap has-prefix">
+                  <span class="prefix">$</span>
+                  <input type="number" id="etsyPaymentFixed" min="0" step="0.01" inputmode="decimal">
+                </div>
+              </div>
+              <div class="field">
+                <label for="etsyListingFee">Listing fee ($)</label>
+                <div class="input-wrap has-prefix">
+                  <span class="prefix">$</span>
+                  <input type="number" id="etsyListingFee" min="0" step="0.01" inputmode="decimal">
+                </div>
+              </div>
+            </div>
+          </div>
 
-<h2>How to Calculate Shopify Profit?</h2>
-<p>
-To calculate your Shopify profit, subtract product cost, shipping cost, transaction fees and advertising cost from your selling price.
-This calculator helps ecommerce sellers quickly estimate net profit and margin.
-</p>
+          <div class="actions">
+            <button class="btn btn-secondary" type="button" id="resetBtn">Reset</button>
+          </div>
+        </form>
 
-<h2>What Is a Good Profit Margin for Shopify?</h2>
-<p>
-Most successful Shopify stores aim for a 20%–40% profit margin after advertising costs.
-However, this varies depending on niche, product type and competition.
-</p>
+        <aside class="card panel results-panel" aria-live="polite">
+          <div class="health-row">
+            <div>
+              <h2>Live results</h2>
+              <p class="hint">Per order, before tax.</p>
+            </div>
+            <span class="badge badge-healthy" id="healthBadge">Healthy</span>
+          </div>
 
-<h2>Frequently Asked Questions</h2>
+          <div class="hero-metric">
+            <div class="label">Net Profit per Order</div>
+            <div class="value" id="netProfitValue">$0.00</div>
+          </div>
 
-<h3>Does this calculator include Shopify fees?</h3>
-<p>
-Yes. You can enter your transaction fee percentage to calculate platform and payment processing costs.
-</p>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="label">Gross Profit</div>
+              <div class="value" id="grossProfitValue">$0.00</div>
+              <div class="sub">Before ads</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Profit Margin</div>
+              <div class="value" id="marginValue">0.00%</div>
+              <div class="sub">Net profit ÷ price</div>
+            </div>
+            <div class="kpi">
+              <div class="label">ROI</div>
+              <div class="value" id="roiValue">0.00%</div>
+              <div class="sub">After returns ÷ total cost</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Break-Even ROAS</div>
+              <div class="value" id="roasValue">N/A</div>
+              <div class="sub" id="roasHint">Selling price ÷ gross profit before ads.</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Effective Profit</div>
+              <div class="value" id="effectiveProfitValue">$0.00</div>
+              <div class="sub">After return rate</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Platform Fees</div>
+              <div class="value" id="feesValue">$0.00</div>
+              <div class="sub">Current platform preset</div>
+            </div>
+          </div>
 
-<h3>Is advertising cost included?</h3>
-<p>
-Yes. Enter your cost per sale from Facebook Ads, TikTok Ads or Google Ads to calculate net profit accurately.
-</p>
+          <div class="breakdown">
+            <h3>Cost breakdown</h3>
+            <div class="bar" id="costBar" role="img" aria-label="Cost breakdown bar"></div>
+            <ul class="legend">
+              <li><span class="name"><span class="swatch" style="background:var(--cogs)"></span>COGS</span><span class="amt" id="legendCogs">$0.00</span></li>
+              <li><span class="name"><span class="swatch" style="background:var(--shipping)"></span>Shipping</span><span class="amt" id="legendShipping">$0.00</span></li>
+              <li><span class="name"><span class="swatch" style="background:var(--fees)"></span>Platform / Payment Fees</span><span class="amt" id="legendFees">$0.00</span></li>
+              <li><span class="name"><span class="swatch" style="background:var(--ads)"></span>Ads</span><span class="amt" id="legendAds">$0.00</span></li>
+              <li><span class="name"><span class="swatch" style="background:var(--returns)"></span>Return Loss</span><span class="amt" id="legendReturns">$0.00</span></li>
+              <li id="legendOtherRow" hidden><span class="name"><span class="swatch" style="background:var(--other)"></span>Other Cost</span><span class="amt" id="legendOther">$0.00</span></li>
+              <li><span class="name"><span class="swatch" style="background:var(--profit)"></span>Net Profit</span><span class="amt" id="legendProfit">$0.00</span></li>
+            </ul>
+          </div>
 
-<hr style="margin:40px 0;">
-<h2>Related Guides</h2>
-<ul>
-    <li><a href="/shopify-profit-margin-guide.html">Shopify Profit Margin Guide</a></li>
-    <li><a href="/dropshipping-profit-formula.html">Dropshipping Profit Formula Explained</a></li>
-</ul>
+          <div class="results-actions">
+            <button class="btn btn-primary" type="button" id="copySummaryBtn">Copy Summary</button>
+          </div>
+          <p class="note">Gross profit is selling price minus COGS, shipping, platform fees, and other cost. Net profit subtracts ad cost. Break-even ROAS = selling price ÷ gross profit before ads.</p>
+        </aside>
+      </div>
+    </section>
 
-<script>
-function calculate() {
+    <section class="section wrap" id="faq">
+      <h2>Frequently asked questions</h2>
+      <p>Use the calculator as a planning model, then confirm live fees and ad costs in your own accounts.</p>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Which platforms does this calculator support?</h3>
+          <p>Store Profit Calc supports Shopify, TikTok Shop, Amazon FBA, and Etsy. Each platform loads editable fee presets, including Shopify’s 2.9% + $0.30 payment fee.</p>
+        </article>
+        <article class="faq-item">
+          <h3>How is break-even ROAS calculated?</h3>
+          <p>Break-even ROAS equals selling price divided by gross profit before ads. If gross profit before ads is zero or negative, the calculator shows N/A because ads cannot break even.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Does the calculator include return and refund losses?</h3>
+          <p>Yes. Enter a return or refund rate to estimate expected return loss as a share of selling price, then review effective profit after returns.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Are the default platform fees exact?</h3>
+          <p>Defaults are typical US starter rates and every fee field is editable. Confirm current rates in your Shopify, TikTok Shop, Amazon, or Etsy seller dashboard before making pricing decisions.</p>
+        </article>
+        <article class="faq-item">
+          <h3>What is a healthy profit margin?</h3>
+          <p>This calculator marks effective margin of 20% or higher as Healthy, a positive margin under 20% as Thin, and zero or negative profit as Loss. Your target can vary by niche and ad costs.</p>
+        </article>
+      </div>
+    </section>
 
-    let productCost = parseFloat(document.getElementById("productCost").value) || 0;
-    let shippingCost = parseFloat(document.getElementById("shippingCost").value) || 0;
-    let sellingPrice = parseFloat(document.getElementById("sellingPrice").value) || 0;
-    let transactionFee = parseFloat(document.getElementById("transactionFee").value) || 0;
-    let adCost = parseFloat(document.getElementById("adCost").value) || 0;
+    <section class="section wrap" id="tools">
+      <h2>Recommended E-commerce Tools</h2>
+      <p>Official product homepages for common store operations. These are placeholders for future partner links, not endorsements or reviews.</p>
+      <div class="tool-grid">
+        <article class="tool-card">
+          <span class="tool-kicker">Storefront</span>
+          <h3>Shopify</h3>
+          <p>Hosted commerce platform for launching and running an online store.</p>
+          <!-- TODO: replace with your affiliate URL -->
+          <a class="tool-link" href="https://www.shopify.com" rel="noopener noreferrer" target="_blank">Visit Shopify</a>
+        </article>
+        <article class="tool-card">
+          <span class="tool-kicker">Marketplace</span>
+          <h3>TikTok Shop Seller Center</h3>
+          <p>Seller tools for listing products and managing TikTok Shop orders.</p>
+          <!-- TODO: replace with your affiliate URL -->
+          <a class="tool-link" href="https://seller.tiktok.com" rel="noopener noreferrer" target="_blank">Visit TikTok Shop</a>
+        </article>
+        <article class="tool-card">
+          <span class="tool-kicker">Fulfillment / sourcing</span>
+          <h3>Amazon Seller Central</h3>
+          <p>Amazon’s seller workspace for listings, FBA inventory, and order management.</p>
+          <!-- TODO: replace with your affiliate URL -->
+          <a class="tool-link" href="https://sell.amazon.com" rel="noopener noreferrer" target="_blank">Visit Amazon Selling</a>
+        </article>
+        <article class="tool-card">
+          <span class="tool-kicker">Handmade marketplace</span>
+          <h3>Etsy</h3>
+          <p>Marketplace tools for opening a shop and managing Etsy listings.</p>
+          <!-- TODO: replace with your affiliate URL -->
+          <a class="tool-link" href="https://www.etsy.com/sell" rel="noopener noreferrer" target="_blank">Visit Etsy Sell</a>
+        </article>
+        <article class="tool-card">
+          <span class="tool-kicker">Fulfillment</span>
+          <h3>ShipBob</h3>
+          <p>Third-party fulfillment for storing inventory and shipping ecommerce orders.</p>
+          <!-- TODO: replace with your affiliate URL -->
+          <a class="tool-link" href="https://www.shipbob.com" rel="noopener noreferrer" target="_blank">Visit ShipBob</a>
+        </article>
+        <article class="tool-card">
+          <span class="tool-kicker">Analytics / accounting</span>
+          <h3>QuickBooks</h3>
+          <p>Accounting software for tracking store revenue, expenses, and profit.</p>
+          <!-- TODO: replace with your affiliate URL -->
+          <a class="tool-link" href="https://quickbooks.intuit.com" rel="noopener noreferrer" target="_blank">Visit QuickBooks</a>
+        </article>
+      </div>
+    </section>
 
-    let transactionCost = sellingPrice * (transactionFee / 100);
+    <section class="section wrap" id="guides">
+      <h2>Guides</h2>
+      <p>Read the formulas behind margin, pricing, and break-even ROAS, then plug the numbers back into the calculator.</p>
+      <div class="guide-grid">
+        <a class="guide-card" href="/shopify-profit-margin-guide.html">
+          <h3>Shopify Profit Margin Guide</h3>
+          <p>What a healthy Shopify margin looks like and how to calculate it after fees and ads.</p>
+        </a>
+        <a class="guide-card" href="/dropshipping-profit-formula.html">
+          <h3>Dropshipping Profit Formula</h3>
+          <p>The full net-profit formula for dropshipping orders, with a worked example.</p>
+        </a>
+        <a class="guide-card" href="/break-even-roas-guide.html">
+          <h3>Break-Even ROAS Guide</h3>
+          <p>How to find the minimum ROAS your ads need before a campaign loses money.</p>
+        </a>
+        <a class="guide-card" href="/dropshipping-pricing-strategy.html">
+          <h3>Dropshipping Pricing Strategy</h3>
+          <p>How to set a selling price that protects margin after product, shipping, fees, and ads.</p>
+        </a>
+      </div>
+    </section>
+  </main>
 
-    let grossProfit = sellingPrice - productCost - shippingCost - transactionCost;
-    let netProfit = grossProfit - adCost;
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/favicon.svg" width="32" height="32" alt="">
+          <span class="brand-name">Store Profit <span>Calc</span></span>
+        </a>
+        <p>A free calculator for estimating ecommerce profit after product cost, shipping, platform fees, ads, and returns.</p>
+      </div>
+      <div>
+        <h2>Calculator</h2>
+        <ul>
+          <li><a href="/#calculator">Open calculator</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+          <li><a href="/#tools">Recommended tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Guides</h2>
+        <ul>
+          <li><a href="/shopify-profit-margin-guide.html">Shopify Profit Margin Guide</a></li>
+          <li><a href="/dropshipping-profit-formula.html">Dropshipping Profit Formula</a></li>
+          <li><a href="/break-even-roas-guide.html">Break-Even ROAS Guide</a></li>
+          <li><a href="/dropshipping-pricing-strategy.html">Dropshipping Pricing Strategy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-copy">© 2026 Store Profit Calc. Estimates only — verify current platform fees before you price or scale ads.</div>
+  </footer>
 
-    let margin = sellingPrice > 0 ? (netProfit / sellingPrice) * 100 : 0;
-
-    document.getElementById("result").innerHTML =
-        "Gross Profit: $" + grossProfit.toFixed(2) + "<br>" +
-        "Net Profit: $" + netProfit.toFixed(2) + "<br>" +
-        "Profit Margin: " + margin.toFixed(2) + "%";
-}
-</script>
-
+  <script src="/site.js"></script>
+  <script src="/calculator.js"></script>
 </body>
 </html>

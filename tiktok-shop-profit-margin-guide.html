@@ -3,6 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      try {
+        var map = { en: "en", zh: "zh-CN", es: "es", de: "de", ja: "ja" };
+        var lang = localStorage.getItem("spc-lang");
+        if (map[lang]) document.documentElement.lang = map[lang];
+      } catch (error) {}
+    })();
+  </script>
   <title>TikTok Shop Profit Margin Guide (2027) | Store Profit Calc</title>
   <meta name="description" content="Learn how TikTok Shop referral fees, affiliate commissions, shipping subsidies, ad CPA, and GMV Max affect 2027 profit margin and break-even ROAS.">
   <link rel="canonical" href="https://storeprofitcalc.com/tiktok-shop-profit-margin-guide.html">
@@ -83,53 +92,57 @@
 
   <main>
     <section class="article-hero article">
-      <p class="eyebrow">Guide</p>
-      <h1>TikTok Shop Profit Margin: Fees, Affiliates, and Ads in 2027</h1>
-      <p class="lede">TikTok Shop can look profitable on GMV alone. Real margin depends on referral fees, creator commissions, shipping, ads, and returns.</p>
+      <p class="eyebrow" data-i18n="crumb.guide">Guide</p>
+      <h1 data-i18n="tiktok.h1">TikTok Shop Profit Margin: Fees, Affiliates, and Ads in 2027</h1>
+      <p class="lede" data-i18n="tiktok.lede">TikTok Shop can look profitable on GMV alone. Real margin depends on referral fees, creator commissions, shipping, ads, and returns.</p>
+      <p class="fee-trust">
+        <span data-i18n="trust.checked">Fee information last checked: December 2026</span>
+        <a href="https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&amp;lang=en" rel="noopener noreferrer" target="_blank" data-i18n="trust.tiktok">TikTok Shop seller fees</a>
+      </p>
     </section>
 
     <article class="article card article-card" id="article">
-      <p>TikTok Shop combines marketplace checkout with creator-led discovery. That mix can produce fast sales, but it also stacks several costs on the same order. A 2027 profit model should include every fee you actually pay, not just product cost.</p>
-      <p>Use the <a href="/">Store Profit Calc calculator</a>, switch to the TikTok Shop tab, and edit the referral, affiliate, and ad fields to match your shop.</p>
+      <p data-i18n="tiktok.p1">TikTok Shop combines marketplace checkout with creator-led discovery. That mix can produce fast sales, but it also stacks several costs on the same order. A 2027 profit model should include every fee you actually pay, not just product cost.</p>
+      <p data-i18n-html="tiktok.p2">Use the <a href="/">Store Profit Calc calculator</a>, switch to the TikTok Shop tab, and edit the referral, affiliate, and ad fields to match your shop.</p>
 
-      <h2>TikTok Shop Referral Fees</h2>
-      <p>In the US, TikTok Shop’s published referral fee is commonly 6% for most categories, with some categories such as certain jewelry and pre-owned goods at 5%. The fee is typically calculated on the customer payment, including shipping the buyer pays, minus tax. Confirm the current category table in Seller Center before you price a product.</p>
-      <p>The calculator’s default TikTok Shop referral rate is 6%. Change it if your category uses a different rate.</p>
+      <h2 data-i18n="tiktok.h2.referral">TikTok Shop Referral Fees</h2>
+      <p data-i18n="tiktok.p.referral1">In the US, TikTok Shop’s published referral fee is commonly 6% for most categories, with some categories such as certain jewelry and pre-owned goods at 5%. The fee is typically calculated on the customer payment, including shipping the buyer pays, minus tax. Confirm the current category table in Seller Center before you price a product.</p>
+      <p data-i18n="tiktok.p.referral2">The calculator’s default TikTok Shop referral rate is 6%. Change it if your category uses a different rate.</p>
 
-      <h2>Affiliate and Creator Commissions</h2>
-      <p>If a creator sells through Open Collaboration or Target Collaboration, you also pay the commission rate you set. That commission is separate from the platform referral fee. A 10% creator commission on top of a 6% referral fee means 16% of the order can disappear before ads, product cost, or shipping.</p>
-      <p>Enter affiliate commission as its own percentage in the calculator. Leave it at 0% if the order did not come through a creator.</p>
+      <h2 data-i18n="tiktok.h2.affiliate">Affiliate and Creator Commissions</h2>
+      <p data-i18n="tiktok.p.affiliate1">If a creator sells through Open Collaboration or Target Collaboration, you also pay the commission rate you set. That commission is separate from the platform referral fee. A 10% creator commission on top of a 6% referral fee means 16% of the order can disappear before ads, product cost, or shipping.</p>
+      <p data-i18n="tiktok.p.affiliate2">Enter affiliate commission as its own percentage in the calculator. Leave it at 0% if the order did not come through a creator.</p>
 
-      <h2>Shipping Subsidies and Fulfillment</h2>
-      <p>Free or discounted shipping can raise conversion, but the seller still pays the carrier, warehouse, or Fulfilled by TikTok cost. Platform shipping subsidies change over time and may not cover the full label. Treat any unreimbursed shipping as a per-order cost.</p>
-      <p>Put that unreimbursed amount in Shipping Cost. If a subsidy covers part of the label, enter only the net shipping you pay.</p>
+      <h2 data-i18n="tiktok.h2.shipping">Shipping Subsidies and Fulfillment</h2>
+      <p data-i18n="tiktok.p.shipping1">Free or discounted shipping can raise conversion, but the seller still pays the carrier, warehouse, or Fulfilled by TikTok cost. Platform shipping subsidies change over time and may not cover the full label. Treat any unreimbursed shipping as a per-order cost.</p>
+      <p data-i18n="tiktok.p.shipping2">Put that unreimbursed amount in Shipping Cost. If a subsidy covers part of the label, enter only the net shipping you pay.</p>
 
-      <h2>Ad CPA and GMV Max</h2>
-      <p>TikTok ads, Spark Ads, and GMV Max campaigns should be converted into a cost per sale, not judged by spend alone. If a campaign spends $400 and produces 40 orders, CPA is $10. GMV Max can mix organic and paid contribution, so use attributed paid orders when you estimate CPA.</p>
-      <p>Enter that CPA in Ad Cost / CPA per Sale. Then compare actual ROAS with break-even ROAS.</p>
+      <h2 data-i18n="tiktok.h2.ads">Ad CPA and GMV Max</h2>
+      <p data-i18n="tiktok.p.ads1">TikTok ads, Spark Ads, and GMV Max campaigns should be converted into a cost per sale, not judged by spend alone. If a campaign spends $400 and produces 40 orders, CPA is $10. GMV Max can mix organic and paid contribution, so use attributed paid orders when you estimate CPA.</p>
+      <p data-i18n="tiktok.p.ads2">Enter that CPA in Ad Cost / CPA per Sale. Then compare actual ROAS with break-even ROAS.</p>
 
-      <h2>Break-Even ROAS for TikTok Shop</h2>
-      <p class="formula">Break-Even ROAS = Selling Price ÷ Gross Profit before ads</p>
-      <p>Gross profit before ads is selling price minus product cost, shipping, referral fee, affiliate commission, and other order costs. If that gross profit is zero or negative, ads cannot break even.</p>
+      <h2 data-i18n="tiktok.h2.roas">Break-Even ROAS for TikTok Shop</h2>
+      <p class="formula" data-i18n="tiktok.formula.roas">Break-Even ROAS = Selling Price ÷ Gross Profit before ads</p>
+      <p data-i18n="tiktok.p.roas">Gross profit before ads is selling price minus product cost, shipping, referral fee, affiliate commission, and other order costs. If that gross profit is zero or negative, ads cannot break even.</p>
 
-      <h3>Example</h3>
-      <p>Selling price: $39<br>
+      <h3 data-i18n="tiktok.h3.example">Example</h3>
+      <p data-i18n-html="tiktok.example.inputs">Selling price: $39<br>
       Product cost: $12<br>
       Shipping: $4.50<br>
       Referral fee (6%): $2.34<br>
       Affiliate commission (10%): $3.90<br>
       Ad CPA: $8</p>
-      <p>Gross profit before ads = 39 − 12 − 4.50 − 2.34 − 3.90 = $16.26</p>
-      <p>Break-even ROAS = 39 ÷ 16.26 = 2.40</p>
-      <p>Net profit = 16.26 − 8 = $8.26, or about 21.2% margin before returns.</p>
+      <p data-i18n="tiktok.example.gross">Gross profit before ads = 39 − 12 − 4.50 − 2.34 − 3.90 = $16.26</p>
+      <p data-i18n="tiktok.example.roas">Break-even ROAS = 39 ÷ 16.26 = 2.40</p>
+      <p data-i18n="tiktok.example.net">Net profit = 16.26 − 8 = $8.26, or about 21.2% margin before returns.</p>
 
-      <h2>Returns and Refunds</h2>
-      <p>Returned orders can reverse revenue while leaving referral, shipping, and creator costs in place, depending on the case. Enter a return rate so the calculator can estimate expected return loss and effective profit.</p>
+      <h2 data-i18n="tiktok.h2.returns">Returns and Refunds</h2>
+      <p data-i18n="tiktok.p.returns">Returned orders can reverse revenue while leaving referral, shipping, and creator costs in place, depending on the case. Enter a return rate so the calculator can estimate expected return loss and effective profit.</p>
 
       <div class="cta-band">
         <div>
           <h2 data-i18n="cta.try">Try the Calculator</h2>
-          <p>Open the TikTok Shop tab, edit referral and affiliate rates, and check live margin and break-even ROAS.</p>
+          <p data-i18n="tiktok.cta">Open the TikTok Shop tab, edit referral and affiliate rates, and check live margin and break-even ROAS.</p>
         </div>
         <a class="btn btn-primary" href="/#calculator" data-i18n="cta.try">Try the Calculator</a>
       </div>
@@ -160,8 +173,8 @@
         </div>
       </section>
 
-      <h2>Final Thoughts</h2>
-      <p>TikTok Shop profit in 2027 is a fee-and-commission problem first. Price from net contribution, then decide whether creator commissions and GMV Max spend still leave a healthy margin.</p>
+      <h2 data-i18n="tiktok.h2.final">Final Thoughts</h2>
+      <p data-i18n="tiktok.p.final">TikTok Shop profit in 2027 is a fee-and-commission problem first. Price from net contribution, then decide whether creator commissions and GMV Max spend still leave a healthy margin.</p>
     </article>
   </main>
 
@@ -205,6 +218,7 @@
     <div class="wrap footer-copy"><span data-footer-year>© 2026–2027 Store Profit Calc</span>. <span data-i18n="footer.disclaimer">Estimates only — verify current platform fees before you price or scale ads.</span></div>
   </footer>
   <script src="/i18n.js"></script>
+  <script src="/i18n/tiktok-shop-profit-margin-guide.js"></script>
   <script src="/site.js"></script>
 </body>
 </html>

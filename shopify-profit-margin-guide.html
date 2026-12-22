@@ -3,6 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      try {
+        var map = { en: "en", zh: "zh-CN", es: "es", de: "de", ja: "ja" };
+        var lang = localStorage.getItem("spc-lang");
+        if (map[lang]) document.documentElement.lang = map[lang];
+      } catch (error) {}
+    })();
+  </script>
   <title>Shopify Profit Margin Guide (2027) | Store Profit Calc</title>
   <meta name="description" content="Learn what a good Shopify profit margin is, how to calculate it correctly, and how to increase ecommerce profitability in 2027.">
   <link rel="canonical" href="https://storeprofitcalc.com/shopify-profit-margin-guide.html">
@@ -83,77 +92,82 @@
 
   <main>
     <section class="article-hero article">
-      <p class="eyebrow">Guide</p>
-      <h1>What Is a Good Shopify Profit Margin in 2027?</h1>
-      <p class="lede">Revenue without profit is a vanity metric. This guide shows how to calculate Shopify margin after product cost, shipping, fees, ads, and returns.</p>
+      <p class="eyebrow" data-i18n="crumb.guide">Guide</p>
+      <h1 data-i18n="shopify.h1">What Is a Good Shopify Profit Margin in 2027?</h1>
+      <p class="lede" data-i18n="shopify.lede">Revenue without profit is a vanity metric. This guide shows how to calculate Shopify margin after product cost, shipping, fees, ads, and returns.</p>
+      <p class="fee-trust">
+        <span data-i18n="trust.checked">Fee information last checked: December 2026</span>
+        <a href="https://www.shopify.com/pricing" rel="noopener noreferrer" target="_blank" data-i18n="trust.shopify">Shopify fees</a>
+      </p>
     </section>
 
     <article class="article card article-card" id="article">
-      <p>Understanding your Shopify profit margin is critical if you want to build a sustainable ecommerce business. Many new store owners focus only on revenue, but revenue without profit is meaningless.</p>
-      <p>If you have not calculated your real numbers yet, use the <a href="/">Store Profit Calc calculator</a> to see net margin, ROI, and break-even ROAS in real time.</p>
+      <p data-i18n="shopify.p1">Understanding your Shopify profit margin is critical if you want to build a sustainable ecommerce business. Many new store owners focus only on revenue, but revenue without profit is meaningless.</p>
+      <p data-i18n-html="shopify.p2">If you have not calculated your real numbers yet, use the <a href="/">Store Profit Calc calculator</a> to see net margin, ROI, and break-even ROAS in real time.</p>
 
-      <h2>What Is Shopify Profit Margin?</h2>
-      <p>Shopify profit margin is the percentage of revenue that remains after deducting business expenses. This includes product cost, shipping, payment processing fees, and advertising spend. A complete model also accounts for refunds.</p>
+      <h2 data-i18n="shopify.h2.what">What Is Shopify Profit Margin?</h2>
+      <p data-i18n="shopify.p.what">Shopify profit margin is the percentage of revenue that remains after deducting business expenses. This includes product cost, shipping, payment processing fees, and advertising spend. A complete model also accounts for refunds.</p>
 
-      <h2>How to Calculate Shopify Profit Margin</h2>
-      <h3>Step 1: Calculate net profit</h3>
-      <p class="formula">Net Profit = Selling Price − Product Cost − Shipping − Payment Fees − Advertising Cost</p>
-      <p>Shopify Payments on the Basic plan is typically 2.9% + $0.30 per online card payment. Enter both the percentage and the fixed fee in the calculator.</p>
-      <h3>Step 2: Calculate margin percentage</h3>
-      <p class="formula">Profit Margin (%) = (Net Profit ÷ Selling Price) × 100</p>
+      <h2 data-i18n="shopify.h2.calc">How to Calculate Shopify Profit Margin</h2>
+      <h3 data-i18n="shopify.h3.step1">Step 1: Calculate net profit</h3>
+      <p class="formula" data-i18n="shopify.formula.net">Net Profit = Selling Price − Product Cost − Shipping − Payment Fees − Advertising Cost</p>
+      <p data-i18n="shopify.p.fees">Shopify Payments on the Basic plan is typically 2.9% + $0.30 per online card payment. Enter both the percentage and the fixed fee in the calculator.</p>
+      <h3 data-i18n="shopify.h3.step2">Step 2: Calculate margin percentage</h3>
+      <p class="formula" data-i18n="shopify.formula.margin">Profit Margin (%) = (Net Profit ÷ Selling Price) × 100</p>
 
-      <h2>Cost Breakdown Explained</h2>
-      <h3>Product Cost</h3>
-      <p>The wholesale or landed cost you pay for the product.</p>
-      <h3>Shipping</h3>
-      <p>The amount you pay to fulfill the order, whether that is billed separately or bundled into product cost.</p>
-      <h3>Payment Processing Fees</h3>
-      <p>Typically 2.9% + $0.30 on Shopify Basic for standard US online cards. Higher plans and other gateways use different rates, so keep the fee fields editable.</p>
-      <h3>Advertising Cost (CPA)</h3>
-      <p>Your cost per acquisition from platforms like Meta Ads, TikTok Ads, or Google Ads. For most stores, this is the largest expense.</p>
+      <h2 data-i18n="shopify.h2.costs">Cost Breakdown Explained</h2>
+      <h3 data-i18n="shopify.h3.product">Product Cost</h3>
+      <p data-i18n="shopify.p.product">The wholesale or landed cost you pay for the product.</p>
+      <h3 data-i18n="shopify.h3.shipping">Shipping</h3>
+      <p data-i18n="shopify.p.shipping">The amount you pay to fulfill the order, whether that is billed separately or bundled into product cost.</p>
+      <h3 data-i18n="shopify.h3.payment">Payment Processing Fees</h3>
+      <p data-i18n="shopify.p.payment">Typically 2.9% + $0.30 on Shopify Basic for standard US online cards. Higher plans and other gateways use different rates, so keep the fee fields editable.</p>
+      <h3 data-i18n="shopify.h3.ads">Advertising Cost (CPA)</h3>
+      <p data-i18n="shopify.p.ads">Your cost per acquisition from platforms like Meta Ads, TikTok Ads, or Google Ads. For most stores, this is the largest expense.</p>
 
-      <h2>What Is Considered a Good Shopify Profit Margin?</h2>
+      <h2 data-i18n="shopify.h2.good">What Is Considered a Good Shopify Profit Margin?</h2>
       <ul>
-        <li><strong>5%–15%</strong> — Low margin, difficult to scale</li>
-        <li><strong>20%–30%</strong> — Healthy and sustainable</li>
-        <li><strong>30%–50%</strong> — Strong scaling potential</li>
+        <li data-i18n-html="shopify.li.low"><strong>Under 10%</strong> — Very low, difficult to scale</li>
+        <li data-i18n-html="shopify.li.thin"><strong>10%–20%</strong> — Thin margin, leaves little room for rising ad costs</li>
+        <li data-i18n-html="shopify.li.healthy"><strong>20%–30%</strong> — Healthy and sustainable</li>
+        <li data-i18n-html="shopify.li.strong"><strong>30%+</strong> — Strong scaling potential</li>
       </ul>
-      <p>For dropshipping stores running paid ads, many profitable brands target at least 25% net margin after advertising costs. The calculator marks 20% or higher effective margin as Healthy.</p>
+      <p data-i18n="shopify.p.good">For dropshipping stores running paid ads, many profitable brands target at least 25% net margin after advertising costs. The calculator marks 20% or higher effective margin as Healthy.</p>
 
-      <h2>Example Calculation</h2>
-      <p>Selling price: $39<br>
+      <h2 data-i18n="shopify.h2.example">Example Calculation</h2>
+      <p data-i18n-html="shopify.example.inputs">Selling price: $39<br>
       Product cost: $12<br>
       Shipping: $4.50<br>
       Payment fee (2.9% + $0.30): $1.43<br>
       Ad cost per sale: $10</p>
-      <p>Gross profit before ads = 39 − 12 − 4.50 − 1.43 = $21.07</p>
-      <p>Net profit = 21.07 − 10 = $11.07</p>
-      <p>Profit margin = 11.07 ÷ 39 = 28.4%</p>
-      <p>This is a sustainable margin on paper, but a rising CPA or refund rate can compress it quickly.</p>
+      <p data-i18n="shopify.example.gross">Gross profit before ads = 39 − 12 − 4.50 − 1.43 = $21.07</p>
+      <p data-i18n="shopify.example.net">Net profit = 21.07 − 10 = $11.07</p>
+      <p data-i18n="shopify.example.margin">Profit margin = 11.07 ÷ 39 = 28.4%</p>
+      <p data-i18n="shopify.p.example">This is a sustainable margin on paper, but a rising CPA or refund rate can compress it quickly.</p>
 
-      <h2>Why Many Shopify Stores Fail</h2>
+      <h2 data-i18n="shopify.h2.fail">Why Many Shopify Stores Fail</h2>
       <ul>
-        <li>Underestimating advertising cost volatility</li>
-        <li>Ignoring refund rates</li>
-        <li>Forgetting the $0.30 fixed payment fee</li>
-        <li>Over-discounting products</li>
+        <li data-i18n="shopify.li.fail1">Underestimating advertising cost volatility</li>
+        <li data-i18n="shopify.li.fail2">Ignoring refund rates</li>
+        <li data-i18n="shopify.li.fail3">Forgetting the $0.30 fixed payment fee</li>
+        <li data-i18n="shopify.li.fail4">Over-discounting products</li>
       </ul>
-      <p>Without understanding margin, scaling ad spend becomes financially dangerous.</p>
+      <p data-i18n="shopify.p.fail">Without understanding margin, scaling ad spend becomes financially dangerous.</p>
 
-      <h2>How to Increase Your Shopify Profit Margin</h2>
-      <h3>1. Increase Average Order Value (AOV)</h3>
-      <p>Use bundles, upsells, and post-purchase offers to raise revenue without increasing CPA.</p>
-      <h3>2. Negotiate Better Supplier Pricing</h3>
-      <p>Reducing product cost by even $1 can significantly improve margin percentage.</p>
-      <h3>3. Optimize Ad Performance</h3>
-      <p>Lowering cost per acquisition directly increases net profit.</p>
-      <h3>4. Reduce Refund Rate</h3>
-      <p>Clear product descriptions and improved customer support reduce hidden losses.</p>
+      <h2 data-i18n="shopify.h2.increase">How to Increase Your Shopify Profit Margin</h2>
+      <h3 data-i18n="shopify.h3.aov">1. Increase Average Order Value (AOV)</h3>
+      <p data-i18n="shopify.p.aov">Use bundles, upsells, and post-purchase offers to raise revenue without increasing CPA.</p>
+      <h3 data-i18n="shopify.h3.supplier">2. Negotiate Better Supplier Pricing</h3>
+      <p data-i18n="shopify.p.supplier">Reducing product cost by even $1 can significantly improve margin percentage.</p>
+      <h3 data-i18n="shopify.h3.optimize">3. Optimize Ad Performance</h3>
+      <p data-i18n="shopify.p.optimize">Lowering cost per acquisition directly increases net profit.</p>
+      <h3 data-i18n="shopify.h3.refund">4. Reduce Refund Rate</h3>
+      <p data-i18n="shopify.p.refund">Clear product descriptions and improved customer support reduce hidden losses.</p>
 
       <div class="cta-band">
         <div>
           <h2 data-i18n="cta.try">Try the Calculator</h2>
-          <p>Plug in your Shopify price, fees, and CPA to see live profit and break-even ROAS.</p>
+          <p data-i18n="shopify.cta">Plug in your Shopify price, fees, and CPA to see live profit and break-even ROAS.</p>
         </div>
         <a class="btn btn-primary" href="/#calculator" data-i18n="cta.try">Try the Calculator</a>
       </div>
@@ -184,9 +198,9 @@
         </div>
       </section>
 
-      <h2>Final Thoughts</h2>
-      <p>A good Shopify profit margin is not about chasing high revenue. It is about building a business that remains profitable even when advertising costs fluctuate.</p>
-      <p>Always calculate your true net profit before scaling your ad budget.</p>
+      <h2 data-i18n="shopify.h2.final">Final Thoughts</h2>
+      <p data-i18n="shopify.p.final1">A good Shopify profit margin is not about chasing high revenue. It is about building a business that remains profitable even when advertising costs fluctuate.</p>
+      <p data-i18n="shopify.p.final2">Always calculate your true net profit before scaling your ad budget.</p>
     </article>
   </main>
 
@@ -230,6 +244,7 @@
     <div class="wrap footer-copy"><span data-footer-year>© 2026–2027 Store Profit Calc</span>. <span data-i18n="footer.disclaimer">Estimates only — verify current platform fees before you price or scale ads.</span></div>
   </footer>
   <script src="/i18n.js"></script>
+  <script src="/i18n/shopify-profit-margin-guide.js"></script>
   <script src="/site.js"></script>
 </body>
 </html>

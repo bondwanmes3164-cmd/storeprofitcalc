@@ -3,6 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      try {
+        var map = { en: "en", zh: "zh-CN", es: "es", de: "de", ja: "ja" };
+        var lang = localStorage.getItem("spc-lang");
+        if (map[lang]) document.documentElement.lang = map[lang];
+      } catch (error) {}
+    })();
+  </script>
   <title>How to Price Dropshipping Products (2027 Guide) | Store Profit Calc</title>
   <meta name="description" content="Learn how to price dropshipping products correctly, calculate markup, protect profit margin, and build a sustainable ecommerce business in 2027.">
   <link rel="canonical" href="https://storeprofitcalc.com/dropshipping-pricing-strategy.html">
@@ -83,57 +92,68 @@
 
   <main>
     <section class="article-hero article">
-      <p class="eyebrow">Guide</p>
-      <h1>How to Price Dropshipping Products in 2027</h1>
-      <p class="lede">Price too low and you lose money. Price too high and conversion falls. Start from full cost, then test the result in the calculator.</p>
+      <p class="eyebrow" data-i18n="crumb.guide">Guide</p>
+      <h1 data-i18n="pricing.h1">How to Price Dropshipping Products in 2027</h1>
+      <p class="lede" data-i18n="pricing.lede">Price too low and you lose money. Price too high and conversion falls. Start from full cost, then test the result in the calculator.</p>
+      <p class="fee-trust">
+        <span data-i18n="trust.checked">Fee information last checked: December 2026</span>
+        <a href="https://www.shopify.com/pricing" rel="noopener noreferrer" target="_blank" data-i18n="trust.shopify">Shopify fees</a>
+        <a href="https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&amp;lang=en" rel="noopener noreferrer" target="_blank" data-i18n="trust.tiktok">TikTok Shop seller fees</a>
+        <a href="https://sell.amazon.com/pricing" rel="noopener noreferrer" target="_blank" data-i18n="trust.amazon">Amazon referral fees</a>
+        <a href="https://sell.amazon.com/fulfillment-by-amazon" rel="noopener noreferrer" target="_blank" data-i18n="trust.fba">Amazon FBA fees</a>
+        <a href="https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy" rel="noopener noreferrer" target="_blank" data-i18n="trust.etsy">Etsy fees</a>
+      </p>
     </section>
 
     <article class="article card article-card" id="article">
-      <p>Pricing is one of the biggest reasons dropshipping stores fail. Set it too low and you lose money. Set it too high and you kill conversion rate.</p>
-      <p>If you want to test different pricing scenarios instantly, use the <a href="/">profit calculator</a>.</p>
+      <p data-i18n="pricing.p1">Pricing is one of the biggest reasons dropshipping stores fail. Set it too low and you lose money. Set it too high and you kill conversion rate.</p>
+      <p data-i18n-html="pricing.p2">If you want to test different pricing scenarios instantly, use the <a href="/">profit calculator</a>.</p>
 
-      <h2>Step 1: Know Your Total Cost</h2>
-      <p>Before choosing a selling price, you must calculate your full cost per order:</p>
-      <p class="formula">Total Cost = Product Cost + Shipping + Transaction Fees + Advertising Cost</p>
-      <p>If you don’t include advertising cost, your pricing will be dangerously inaccurate. Also include the fixed payment fee, such as Shopify’s $0.30 per order.</p>
+      <h2 data-i18n="pricing.h2.cost">Step 1: Separate Fixed Cost and Percentage Fees</h2>
+      <p data-i18n="pricing.p.cost">Before choosing a selling price, split costs into a fixed amount per order and a percentage charged on the selling price:</p>
+      <p class="formula" data-i18n="pricing.eq.cost">Fixed cost per order = Product Cost + Shipping + fixed per-order fees + Advertising Cost (CPA)</p>
+      <p data-i18n="pricing.p.costNote">Fixed per-order fees include charges such as Shopify’s $0.30. If you leave out advertising cost, the price will be dangerously inaccurate.</p>
+      <p data-i18n="pricing.p.percent">Percentage fee rate = the platform or payment percentage charged on the selling price.</p>
 
-      <h2>Step 2: Decide Your Target Profit Margin</h2>
-      <p>Most profitable dropshipping stores aim for:</p>
+      <h2 data-i18n="pricing.h2.margin">Step 2: Decide Your Target Profit Margin</h2>
+      <p data-i18n="pricing.p.margin">Use the same margin bands as the other guides:</p>
       <ul>
-        <li><strong>20%–30%</strong> net margin (sustainable)</li>
-        <li><strong>30%+</strong> for aggressive scaling</li>
+        <li data-i18n-html="pricing.li.low"><strong>Under 10%</strong> — Very low, difficult to scale</li>
+        <li data-i18n-html="pricing.li.thin"><strong>10%–20%</strong> — Thin margin, leaves little room for rising ad costs</li>
+        <li data-i18n-html="pricing.li.healthy"><strong>20%–30%</strong> — Healthy and sustainable</li>
+        <li data-i18n-html="pricing.li.strong"><strong>30%+</strong> — Strong scaling potential</li>
       </ul>
-      <p>If you're unsure what margin is healthy, read the <a href="/shopify-profit-margin-guide.html">Shopify Profit Margin Guide</a>.</p>
+      <p data-i18n-html="pricing.p.marginGuide">If you're unsure what margin is healthy, read the <a href="/shopify-profit-margin-guide.html">Shopify Profit Margin Guide</a>.</p>
 
-      <h2>Step 3: Calculate Required Selling Price</h2>
-      <p>A simple starting formula, before percentage fees, is:</p>
-      <p class="formula">Selling Price = Total Cost ÷ (1 − Target Margin)</p>
-      <h3>Example</h3>
-      <p>If total cost is $25 and you want 25% margin:</p>
-      <p>Selling Price = 25 ÷ (1 − 0.25) = 25 ÷ 0.75 = $33.33</p>
-      <p>Because payment fees are usually a percentage of price, treat this as a first pass. Then enter the candidate price into the calculator and adjust until net margin and break-even ROAS look acceptable.</p>
+      <h2 data-i18n="pricing.h2.price">Step 3: Calculate Required Selling Price</h2>
+      <p data-i18n="pricing.p.price">Because percentage fees rise with price, required selling price is:</p>
+      <p class="formula" data-i18n="pricing.eq.price">Required Selling Price = Fixed cost per order ÷ (1 − Target Margin − Percentage fee rate)</p>
+      <h3 data-i18n="pricing.h3.example">Example</h3>
+      <p data-i18n="pricing.p.example1">Fixed cost per order is $25, including CPA and the $0.30 fixed fee. The percentage fee is 2.9% and the target net margin is 25%:</p>
+      <p data-i18n="pricing.p.example2">Selling Price = 25 ÷ (1 − 0.25 − 0.029) = 25 ÷ 0.721 = $34.67</p>
+      <p data-i18n="pricing.p.example3">Enter the candidate price into the calculator and adjust until net margin and break-even ROAS look acceptable. When the buyer pays shipping, or a platform charges percentage fees on shipping, the calculator is the check.</p>
 
-      <h2>Common Pricing Strategies</h2>
-      <h3>2x or 3x Markup Method</h3>
-      <p>Simple but risky. It ignores advertising cost and can destroy margin.</p>
-      <h3>Psychological Pricing</h3>
-      <p>Using prices like $29.99 instead of $30 to improve perceived value.</p>
-      <h3>Value-Based Pricing</h3>
-      <p>Charge based on perceived benefit rather than cost alone. Branding and positioning become critical here.</p>
+      <h2 data-i18n="pricing.h2.strategies">Common Pricing Strategies</h2>
+      <h3 data-i18n="pricing.h3.markup">2x or 3x Markup Method</h3>
+      <p data-i18n="pricing.p.markup">Simple but risky. It ignores advertising cost and can destroy margin.</p>
+      <h3 data-i18n="pricing.h3.psych">Psychological Pricing</h3>
+      <p data-i18n="pricing.p.psych">Using prices like $29.99 instead of $30 to improve perceived value.</p>
+      <h3 data-i18n="pricing.h3.value">Value-Based Pricing</h3>
+      <p data-i18n="pricing.p.value">Charge based on perceived benefit rather than cost alone. Branding and positioning become critical here.</p>
 
-      <h2>Why Many Dropshipping Stores Underprice</h2>
+      <h2 data-i18n="pricing.h2.under">Why Many Dropshipping Stores Underprice</h2>
       <ul>
-        <li>Ignoring CPA (cost per acquisition)</li>
-        <li>Copying competitor prices blindly</li>
-        <li>Focusing only on conversion rate</li>
-        <li>Failing to calculate break even ROAS</li>
+        <li data-i18n="pricing.li.under1">Ignoring CPA (cost per acquisition)</li>
+        <li data-i18n="pricing.li.under2">Copying competitor prices blindly</li>
+        <li data-i18n="pricing.li.under3">Focusing only on conversion rate</li>
+        <li data-i18n="pricing.li.under4">Failing to calculate break even ROAS</li>
       </ul>
-      <p>If you don’t know your advertising safety line, read the <a href="/break-even-roas-guide.html">Break Even ROAS Guide</a>.</p>
+      <p data-i18n-html="pricing.p.roasGuide">If you don’t know your advertising safety line, read the <a href="/break-even-roas-guide.html">Break Even ROAS Guide</a>.</p>
 
       <div class="cta-band">
         <div>
           <h2 data-i18n="cta.try">Try the Calculator</h2>
-          <p>Test candidate prices across Shopify, TikTok Shop, Amazon FBA, and Etsy.</p>
+          <p data-i18n="pricing.cta">Test candidate prices across Shopify, TikTok Shop, Amazon FBA, and Etsy.</p>
         </div>
         <a class="btn btn-primary" href="/#calculator" data-i18n="cta.try">Try the Calculator</a>
       </div>
@@ -164,9 +184,9 @@
         </div>
       </section>
 
-      <h2>Final Thoughts</h2>
-      <p>Pricing is not about guessing. It is about building margin that protects you from rising ad costs and refunds.</p>
-      <p>Before launching a product, always calculate your real numbers.</p>
+      <h2 data-i18n="pricing.h2.final">Final Thoughts</h2>
+      <p data-i18n="pricing.p.final1">Pricing is not about guessing. It is about building margin that protects you from rising ad costs and refunds.</p>
+      <p data-i18n="pricing.p.final2">Before launching a product, always calculate your real numbers.</p>
     </article>
   </main>
 
@@ -210,6 +230,7 @@
     <div class="wrap footer-copy"><span data-footer-year>© 2026–2027 Store Profit Calc</span>. <span data-i18n="footer.disclaimer">Estimates only — verify current platform fees before you price or scale ads.</span></div>
   </footer>
   <script src="/i18n.js"></script>
+  <script src="/i18n/dropshipping-pricing-strategy.js"></script>
   <script src="/site.js"></script>
 </body>
 </html>

@@ -3,19 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      try {
+        var map = { en: "en", zh: "zh-CN", es: "es", de: "de", ja: "ja" };
+        var lang = localStorage.getItem("spc-lang");
+        if (map[lang]) document.documentElement.lang = map[lang];
+      } catch (error) {}
+    })();
+  </script>
   <title>Break Even ROAS Explained (2027 Guide) | Store Profit Calc</title>
-  <meta name="description" content="Learn how to calculate break even ROAS, understand why it matters for Shopify and dropshipping stores, and how to improve advertising profitability.">
+  <meta name="description" content="Learn how to calculate break even ROAS, understand why it matters for Shopify, TikTok Shop, Amazon FBA, and Etsy stores, and how to improve advertising profitability.">
   <link rel="canonical" href="https://storeprofitcalc.com/break-even-roas-guide.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#0f766e">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Store Profit Calc">
   <meta property="og:title" content="Break Even ROAS Explained (2027 Guide) | Store Profit Calc">
-  <meta property="og:description" content="Learn how to calculate break even ROAS, understand why it matters for Shopify and dropshipping stores, and how to improve advertising profitability.">
+  <meta property="og:description" content="Learn how to calculate break even ROAS, understand why it matters for Shopify, TikTok Shop, Amazon FBA, and Etsy stores, and how to improve advertising profitability.">
   <meta property="og:url" content="https://storeprofitcalc.com/break-even-roas-guide.html">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Break Even ROAS Explained (2027 Guide) | Store Profit Calc">
-  <meta name="twitter:description" content="Learn how to calculate break even ROAS, understand why it matters for Shopify and dropshipping stores, and how to improve advertising profitability.">
+  <meta name="twitter:description" content="Learn how to calculate break even ROAS, understand why it matters for Shopify, TikTok Shop, Amazon FBA, and Etsy stores, and how to improve advertising profitability.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -25,7 +34,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Break Even ROAS: What It Is and How to Calculate It",
-    "description": "Learn how to calculate break even ROAS, understand why it matters for Shopify and dropshipping stores, and how to improve advertising profitability.",
+    "description": "Learn how to calculate break even ROAS, understand why it matters for Shopify, TikTok Shop, Amazon FBA, and Etsy stores, and how to improve advertising profitability.",
     "datePublished": "2026-02-28",
     "dateModified": "2026-12-22",
     "author": { "@type": "Organization", "name": "Store Profit Calc" },
@@ -83,59 +92,67 @@
 
   <main>
     <section class="article-hero article">
-      <p class="eyebrow">Guide</p>
-      <h1>Break Even ROAS: What It Is and How to Calculate It</h1>
-      <p class="lede">Break-even ROAS is the advertising safety line. If your campaigns sit below it, more spend only increases the loss.</p>
+      <p class="eyebrow" data-i18n="crumb.guide">Guide</p>
+      <h1 data-i18n="roas.h1">Break Even ROAS: What It Is and How to Calculate It</h1>
+      <p class="lede" data-i18n="roas.lede">Break-even ROAS is the advertising safety line. If your campaigns sit below it, more spend only increases the loss.</p>
+      <p class="fee-trust">
+        <span data-i18n="trust.checked">Fee information last checked: December 2026</span>
+        <a href="https://www.shopify.com/pricing" rel="noopener noreferrer" target="_blank" data-i18n="trust.shopify">Shopify fees</a>
+        <a href="https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&amp;lang=en" rel="noopener noreferrer" target="_blank" data-i18n="trust.tiktok">TikTok Shop seller fees</a>
+        <a href="https://sell.amazon.com/pricing" rel="noopener noreferrer" target="_blank" data-i18n="trust.amazon">Amazon referral fees</a>
+        <a href="https://sell.amazon.com/fulfillment-by-amazon" rel="noopener noreferrer" target="_blank" data-i18n="trust.fba">Amazon FBA fees</a>
+        <a href="https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy" rel="noopener noreferrer" target="_blank" data-i18n="trust.etsy">Etsy fees</a>
+      </p>
     </section>
 
     <article class="article card article-card" id="article">
-      <p>If you're running paid ads for Shopify or dropshipping, understanding your break even ROAS is critical. Without it, you don't know whether your ads are actually profitable.</p>
-      <p>If you'd like to calculate your numbers instantly, use the <a href="/">profit calculator</a>.</p>
+      <p data-i18n="roas.p1">If you're running paid ads for Shopify, TikTok Shop, Amazon FBA, or Etsy, understanding your break even ROAS is critical. Without it, you don't know whether your ads are actually profitable.</p>
+      <p data-i18n-html="roas.p2">If you'd like to calculate your numbers instantly, use the <a href="/">profit calculator</a>.</p>
 
-      <h2>What Is Break Even ROAS?</h2>
-      <p>Break even ROAS (Return on Ad Spend) is the minimum ROAS required to avoid losing money on advertising. It tells you how much revenue you need for every dollar of ad spend just to cover product cost, shipping, and fees.</p>
-      <p>If your actual ROAS is below break even, you are losing money. If it is above break even, the campaign is contributing profit before overhead.</p>
+      <h2 data-i18n="roas.h2.what">What Is Break Even ROAS?</h2>
+      <p data-i18n="roas.p.what1">Break even ROAS (Return on Ad Spend) is the minimum ROAS required to avoid losing money on advertising. It tells you how much revenue you need for every dollar of ad spend just to cover product cost, shipping, and fees.</p>
+      <p data-i18n="roas.p.what2">If your actual ROAS is below break even, you are losing money. If it is above break even, the campaign is contributing profit before overhead.</p>
 
-      <h2>Break Even ROAS Formula</h2>
-      <p class="formula">Break-Even ROAS = Selling Price ÷ Gross Profit before ads</p>
-      <p>Gross profit before ads is selling price minus product cost, shipping, platform fees, and other per-order costs. This is the same formula used by the calculator. If gross profit before ads is zero or negative, break-even ROAS is undefined because ads cannot recover a loss that already exists.</p>
+      <h2 data-i18n="roas.h2.formula">Break Even ROAS Formula</h2>
+      <p class="formula" data-i18n="roas.eq.roas">Break-Even ROAS = Selling Price ÷ Gross Profit before ads</p>
+      <p data-i18n="roas.p.formula">Gross profit before ads is selling price minus product cost, shipping, platform fees, and other per-order costs. This is the same formula used by the calculator. If gross profit before ads is zero or negative, break-even ROAS is undefined because ads cannot recover a loss that already exists.</p>
 
-      <h3>Example</h3>
-      <p>Selling price: $39<br>
+      <h3 data-i18n="roas.h3.example">Example</h3>
+      <p data-i18n-html="roas.example.inputs">Selling price: $39<br>
       Product cost: $12<br>
       Shipping: $4.50<br>
       Shopify fees (2.9% + $0.30): $1.43</p>
-      <p>Gross profit before ads = 39 − 12 − 4.50 − 1.43 = $21.07</p>
-      <p>Break-even ROAS = 39 ÷ 21.07 = 1.85</p>
-      <p>This means you must generate $1.85 in revenue for every $1 spent on ads just to break even on that order. If CPA is $10, actual ROAS is 39 ÷ 10 = 3.90, which is above the break-even line.</p>
+      <p data-i18n="roas.example.gross">Gross profit before ads = 39 − 12 − 4.50 − 1.43 = $21.07</p>
+      <p data-i18n="roas.example.roas">Break-even ROAS = 39 ÷ 21.07 = 1.85</p>
+      <p data-i18n="roas.p.example">This means you must generate $1.85 in revenue for every $1 spent on ads just to break even on that order. If CPA is $10, actual ROAS is 39 ÷ 10 = 3.90, which is above the break-even line.</p>
 
-      <h2>How to Calculate Gross Profit First</h2>
-      <p>To find your break even ROAS, first calculate contribution before ads:</p>
-      <p class="formula">Gross Profit = Selling Price − Product Cost − Shipping − Transaction Fees − Other Cost</p>
-      <p>If you're unsure how margin works, read the <a href="/dropshipping-profit-formula.html">Dropshipping Profit Formula Guide</a> for a full breakdown.</p>
-      <p>You can also review what a healthy percentage looks like in the <a href="/shopify-profit-margin-guide.html">Shopify Profit Margin Guide</a>.</p>
+      <h2 data-i18n="roas.h2.gross">How to Calculate Gross Profit First</h2>
+      <p data-i18n="roas.p.gross">To find your break even ROAS, first calculate contribution before ads:</p>
+      <p class="formula" data-i18n="roas.eq.gross">Gross Profit = Selling Price − Product Cost − Shipping − Transaction Fees − Other Cost</p>
+      <p data-i18n-html="roas.p.formulaGuide">If you're unsure how margin works, read the <a href="/dropshipping-profit-formula.html">Dropshipping Profit Formula Guide</a> for a full breakdown.</p>
+      <p data-i18n-html="roas.p.shopifyGuide">You can also review what a healthy percentage looks like in the <a href="/shopify-profit-margin-guide.html">Shopify Profit Margin Guide</a>.</p>
 
-      <h2>Why Break Even ROAS Is Important</h2>
+      <h2 data-i18n="roas.h2.why">Why Break Even ROAS Is Important</h2>
       <ul>
-        <li>Prevents scaling unprofitable campaigns</li>
-        <li>Helps set realistic ROAS targets</li>
-        <li>Protects cash flow</li>
-        <li>Improves ad optimization decisions</li>
+        <li data-i18n="roas.li.why1">Prevents scaling unprofitable campaigns</li>
+        <li data-i18n="roas.li.why2">Helps set realistic ROAS targets</li>
+        <li data-i18n="roas.li.why3">Protects cash flow</li>
+        <li data-i18n="roas.li.why4">Improves ad optimization decisions</li>
       </ul>
-      <p>Many store owners focus only on high ROAS numbers without understanding their cost structure. A ROAS of 1.6 might look acceptable — but if your break even ROAS is 1.85, you're losing money.</p>
+      <p data-i18n="roas.p.why">Many store owners focus only on high ROAS numbers without understanding their cost structure. A ROAS of 1.6 might look acceptable — but if your break even ROAS is 1.85, you're losing money.</p>
 
-      <h2>How to Improve Your Break Even ROAS</h2>
-      <h3>Increase Profit Margin</h3>
-      <p>Higher contribution before ads lowers required break even ROAS.</p>
-      <h3>Reduce Product Cost</h3>
-      <p>Negotiating better supplier pricing improves margin.</p>
-      <h3>Increase Average Order Value (AOV)</h3>
-      <p>Bundles and upsells can raise selling price faster than fees, which lowers the ROAS threshold.</p>
+      <h2 data-i18n="roas.h2.improve">How to Improve Your Break Even ROAS</h2>
+      <h3 data-i18n="roas.h3.margin">Increase Profit Margin</h3>
+      <p data-i18n="roas.p.margin">Higher contribution before ads lowers required break even ROAS.</p>
+      <h3 data-i18n="roas.h3.cost">Reduce Product Cost</h3>
+      <p data-i18n="roas.p.cost">Negotiating better supplier pricing improves margin.</p>
+      <h3 data-i18n="roas.h3.aov">Increase Average Order Value (AOV)</h3>
+      <p data-i18n="roas.p.aov">Bundles and upsells can raise selling price faster than fees, which lowers the ROAS threshold.</p>
 
       <div class="cta-band">
         <div>
           <h2 data-i18n="cta.try">Try the Calculator</h2>
-          <p>See live break-even ROAS, including the N/A case when gross profit is zero or negative.</p>
+          <p data-i18n="roas.cta">See live break-even ROAS, including the N/A case when gross profit is zero or negative.</p>
         </div>
         <a class="btn btn-primary" href="/#calculator" data-i18n="cta.try">Try the Calculator</a>
       </div>
@@ -166,8 +183,8 @@
         </div>
       </section>
 
-      <h2>Final Thoughts</h2>
-      <p>Break even ROAS is not just a metric — it is your advertising safety line. Before scaling, always calculate this number.</p>
+      <h2 data-i18n="roas.h2.final">Final Thoughts</h2>
+      <p data-i18n="roas.p.final">Break even ROAS is not just a metric — it is your advertising safety line. Before scaling, always calculate this number.</p>
     </article>
   </main>
 
@@ -211,6 +228,7 @@
     <div class="wrap footer-copy"><span data-footer-year>© 2026–2027 Store Profit Calc</span>. <span data-i18n="footer.disclaimer">Estimates only — verify current platform fees before you price or scale ads.</span></div>
   </footer>
   <script src="/i18n.js"></script>
+  <script src="/i18n/break-even-roas-guide.js"></script>
   <script src="/site.js"></script>
 </body>
 </html>

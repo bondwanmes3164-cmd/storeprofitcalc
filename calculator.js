@@ -56,7 +56,8 @@
         etsyTransactionPercent: 6.5,
         etsyPaymentPercent: 3,
         etsyPaymentFixed: 0.25,
-        etsyListingFee: 0.2
+        etsyListingFee: 0.2,
+        etsyOffsitePercent: 0
       }
     }
   };
@@ -160,12 +161,63 @@
       const referral = price * (num("amazonReferralPercent") / 100);
       return Math.max(referral, price > 0 ? 0.3 : 0) + num("amazonFbaFee");
     }
+    let offsite = price * (num("etsyOffsitePercent") / 100);
+    if (state.currency === "USD" && offsite > 100) offsite = 100;
     return (
       price * (num("etsyTransactionPercent") / 100) +
       price * (num("etsyPaymentPercent") / 100) +
+      offsite +
       num("etsyPaymentFixed") +
       num("etsyListingFee")
     );
+  }
+
+  function percentFeeRate() {
+    if (state.platform === "shopify") return num("shopifyFeePercent") / 100;
+    if (state.platform === "tiktok") {
+      return (num("tiktokReferralPercent") + num("tiktokAffiliatePercent")) / 100;
+    }
+    if (state.platform === "amazon") return num("amazonReferralPercent") / 100;
+    return (
+      num("etsyTransactionPercent") +
+      num("etsyPaymentPercent") +
+      num("etsyOffsitePercent")
+    ) / 100;
+  }
+
+  function fixedOrderCost() {
+    const base = num("productCost") + num("shippingCost") + num("adCost") + num("otherCost");
+    if (state.platform === "shopify") return base + num("shopifyFixedFee");
+    if (state.platform === "tiktok") return base + num("tiktokFixedFee");
+    if (state.platform === "amazon") return base + num("amazonFbaFee");
+    return base + num("etsyPaymentFixed") + num("etsyListingFee");
+  }
+
+  function reversePrice(targetMarginPercent) {
+    const margin = Math.max(0, targetMarginPercent) / 100;
+    let percent = percentFeeRate();
+    let fixed = fixedOrderCost();
+    let denom = 1 - margin - percent;
+    if (denom <= 0) return null;
+    let price = fixed / denom;
+
+    if (state.platform === "amazon" && price > 0 && price * percent < 0.3) {
+      const minDenom = 1 - margin;
+      if (minDenom <= 0) return null;
+      price = (fixed + 0.3) / minDenom;
+    }
+
+    if (state.platform === "etsy" && state.currency === "USD") {
+      const offsiteRate = num("etsyOffsitePercent") / 100;
+      if (offsiteRate > 0 && price * offsiteRate > 100) {
+        percent -= offsiteRate;
+        fixed += 100;
+        denom = 1 - margin - percent;
+        if (denom <= 0) return null;
+        price = fixed / denom;
+      }
+    }
+    return price;
   }
 
   function calculate() {
@@ -287,8 +339,34 @@
     );
 
     renderBar(result);
+    renderReversePrice();
     window.__spcLastResult = result;
+    window.__spcReversePrice = {
+      suggested: reversePrice(num("targetMargin")),
+      breakEven: reversePrice(0)
+    };
     return result;
+  }
+
+  function renderReversePrice() {
+    const suggestedNode = $("suggestedPriceValue");
+    const breakEvenNode = $("breakEvenPriceValue");
+    const message = $("reversePriceMessage");
+    if (!suggestedNode || !breakEvenNode) return;
+    const suggested = reversePrice(num("targetMargin"));
+    const breakEven = reversePrice(0);
+    if (suggested === null || breakEven === null) {
+      suggestedNode.textContent = "—";
+      breakEvenNode.textContent = breakEven === null ? "—" : money(breakEven);
+      if (message) {
+        message.hidden = false;
+        message.textContent = t("reverse.invalid");
+      }
+      return;
+    }
+    suggestedNode.textContent = money(suggested);
+    breakEvenNode.textContent = money(breakEven);
+    if (message) message.hidden = true;
   }
 
   function applyDefaults(platform, preserveShared) {
@@ -374,6 +452,9 @@
       input.addEventListener("input", render);
     });
 
+    const offsiteSelect = $("etsyOffsitePercent");
+    if (offsiteSelect) offsiteSelect.addEventListener("change", render);
+
     document.querySelectorAll("[data-platform-tab]").forEach(function (tab) {
       tab.addEventListener("click", function () {
         setPlatform(tab.getAttribute("data-platform-tab"), { preserveShared: true });
@@ -381,6 +462,8 @@
     });
 
     $("resetBtn").addEventListener("click", function () {
+      const target = $("targetMargin");
+      if (target) target.value = 25;
       setPlatform(state.platform, { preserveShared: false });
     });
 
@@ -414,6 +497,7 @@
 
   window.StoreProfitCalc = {
     calculate: calculate,
+    reversePrice: reversePrice,
     setPlatform: setPlatform,
     setCurrency: setCurrency,
     money: money,

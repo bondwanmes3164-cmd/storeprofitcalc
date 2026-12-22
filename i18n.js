@@ -47,6 +47,21 @@
       "fee.etsyPayment": "Payment processing fee (%)",
       "fee.etsyPaymentFixed": "Payment processing fixed fee",
       "fee.etsyListing": "Listing fee",
+      "fee.etsyOffsite": "Choose None, 12%, or 15% if the sale came from Etsy Offsite Ads. Etsy caps the Offsite Ads fee at $100 per order.",
+      "fee.etsyOffsiteLabel": "Offsite Ads fee",
+      "fee.etsyOffsiteNone": "None",
+      "trust.checked": "Fee information last checked: December 2026",
+      "trust.shopify": "Shopify fees",
+      "trust.tiktok": "TikTok Shop seller fees",
+      "trust.amazon": "Amazon referral fees",
+      "trust.fba": "Amazon FBA fees",
+      "trust.etsy": "Etsy fees",
+      "reverse.title": "Price from a target margin",
+      "reverse.hint": "Uses the current cost inputs and the selected platform fees. Suggested price targets net margin before returns.",
+      "label.targetMargin": "Target net margin (%)",
+      "reverse.suggested": "Suggested selling price",
+      "reverse.breakEven": "Break-even selling price",
+      "reverse.invalid": "Target margin plus percentage fees must stay below 100% to suggest a price.",
       "btn.reset": "Reset",
       "btn.copy": "Copy Summary",
       "btn.copied": "Copied",
@@ -130,7 +145,11 @@
       "footer.contact": "Contact",
       "footer.disclaimer": "Estimates only — verify current platform fees before you price or scale ads.",
       "cta.try": "Try the Calculator",
-      "related.title": "Related Guides"
+      "related.title": "Related Guides",
+      "crumb.guide": "Guide",
+      "crumb.company": "Company",
+      "page.title": "E-commerce Profit Calculator for Shopify, TikTok Shop, Amazon FBA & Etsy | Store Profit Calc",
+      "page.description": "Free e-commerce profit calculator. Estimate net profit, margin, ROI, and break-even ROAS for Shopify, TikTok Shop, Amazon FBA, and Etsy with editable fee presets."
     },
     zh: {
       "skip.calculator": "跳到计算器",
@@ -176,6 +195,21 @@
       "fee.etsyPayment": "支付处理费 (%)",
       "fee.etsyPaymentFixed": "支付处理固定费用",
       "fee.etsyListing": "上架费",
+      "fee.etsyOffsite": "如果成交来自 Etsy Offsite Ads，请选择无、12% 或 15%。Etsy 对每笔订单的 Offsite Ads 费用上限为 $100。",
+      "fee.etsyOffsiteLabel": "Offsite Ads 费用",
+      "fee.etsyOffsiteNone": "无",
+      "trust.checked": "费用信息最近核对时间：2026 年 12 月",
+      "trust.shopify": "Shopify 费用",
+      "trust.tiktok": "TikTok Shop 卖家费用",
+      "trust.amazon": "Amazon 推荐费",
+      "trust.fba": "Amazon FBA 费用",
+      "trust.etsy": "Etsy 费用",
+      "reverse.title": "按目标利润率反推定价",
+      "reverse.hint": "使用当前成本输入和所选平台费用。建议售价对应扣除退货前的净利润率。",
+      "label.targetMargin": "目标净利润率 (%)",
+      "reverse.suggested": "建议售价",
+      "reverse.breakEven": "盈亏平衡售价",
+      "reverse.invalid": "目标利润率加百分比费用必须低于 100%，才能给出建议售价。",
       "btn.reset": "重置",
       "btn.copy": "复制摘要",
       "btn.copied": "已复制",
@@ -259,7 +293,11 @@
       "footer.contact": "联系",
       "footer.disclaimer": "结果仅为估算 — 定价或加大广告投放前请核实当前平台费用。",
       "cta.try": "试用计算器",
-      "related.title": "相关指南"
+      "related.title": "相关指南",
+      "crumb.guide": "指南",
+      "crumb.company": "公司",
+      "page.title": "适用于 Shopify、TikTok Shop、Amazon FBA 和 Etsy 的电商利润计算器 | Store Profit Calc",
+      "page.description": "免费电商利润计算器。可估算 Shopify、TikTok Shop、Amazon FBA 和 Etsy 的净利润、利润率、ROI 和盈亏平衡 ROAS，费用预设可编辑。"
     },
     es: {
       "skip.calculator": "Saltar a la calculadora",
@@ -305,6 +343,21 @@
       "fee.etsyPayment": "Tarifa de procesamiento de pago (%)",
       "fee.etsyPaymentFixed": "Tarifa fija de procesamiento",
       "fee.etsyListing": "Tarifa de publicación",
+      "fee.etsyOffsite": "Elige Ninguno, 12% o 15% si la venta llegó por Etsy Offsite Ads. Etsy limita la tarifa de Offsite Ads a 100 $ por pedido.",
+      "fee.etsyOffsiteLabel": "Tarifa de Offsite Ads",
+      "fee.etsyOffsiteNone": "Ninguno",
+      "trust.checked": "Información de tarifas revisada por última vez: diciembre de 2026",
+      "trust.shopify": "Tarifas de Shopify",
+      "trust.tiktok": "Tarifas de vendedor de TikTok Shop",
+      "trust.amazon": "Tarifas de referido de Amazon",
+      "trust.fba": "Tarifas de Amazon FBA",
+      "trust.etsy": "Tarifas de Etsy",
+      "reverse.title": "Precio a partir de un margen objetivo",
+      "reverse.hint": "Usa los costes actuales y las tarifas de la plataforma seleccionada. El precio sugerido apunta al margen neto antes de devoluciones.",
+      "label.targetMargin": "Margen neto objetivo (%)",
+      "reverse.suggested": "Precio de venta sugerido",
+      "reverse.breakEven": "Precio de venta de equilibrio",
+      "reverse.invalid": "El margen objetivo más las tarifas porcentuales debe quedar por debajo del 100% para sugerir un precio.",
       "btn.reset": "Restablecer",
       "btn.copy": "Copiar resumen",
       "btn.copied": "Copiado",
@@ -388,7 +441,11 @@
       "footer.contact": "Contacto",
       "footer.disclaimer": "Solo estimaciones — verifica las tarifas actuales antes de fijar precios o escalar anuncios.",
       "cta.try": "Probar la calculadora",
-      "related.title": "Guías relacionadas"
+      "related.title": "Guías relacionadas",
+      "crumb.guide": "Guía",
+      "crumb.company": "Empresa",
+      "page.title": "Calculadora de beneficio ecommerce para Shopify, TikTok Shop, Amazon FBA y Etsy | Store Profit Calc",
+      "page.description": "Calculadora gratuita de beneficio ecommerce. Estima beneficio neto, margen, ROI y ROAS de equilibrio para Shopify, TikTok Shop, Amazon FBA y Etsy con tarifas editables."
     },
     de: {
       "skip.calculator": "Zum Rechner springen",
@@ -434,6 +491,21 @@
       "fee.etsyPayment": "Zahlungsabwicklungsgebühr (%)",
       "fee.etsyPaymentFixed": "Feste Zahlungsgebühr",
       "fee.etsyListing": "Einstellgebühr",
+      "fee.etsyOffsite": "Wähle Keine, 12 % oder 15 %, wenn der Verkauf über Etsy Offsite Ads kam. Etsy begrenzt die Offsite-Ads-Gebühr auf 100 $ pro Bestellung.",
+      "fee.etsyOffsiteLabel": "Offsite-Ads-Gebühr",
+      "fee.etsyOffsiteNone": "Keine",
+      "trust.checked": "Gebühreninformationen zuletzt geprüft: Dezember 2026",
+      "trust.shopify": "Shopify-Gebühren",
+      "trust.tiktok": "TikTok-Shop-Verkäufergebühren",
+      "trust.amazon": "Amazon-Verkaufsgebühren",
+      "trust.fba": "Amazon-FBA-Gebühren",
+      "trust.etsy": "Etsy-Gebühren",
+      "reverse.title": "Preis aus einer Zielmarge",
+      "reverse.hint": "Nutzt die aktuellen Kosteneingaben und die Gebühren der gewählten Plattform. Der vorgeschlagene Preis zielt auf die Nettomarge vor Retouren.",
+      "label.targetMargin": "Ziel-Nettomarge (%)",
+      "reverse.suggested": "Vorgeschlagener Verkaufspreis",
+      "reverse.breakEven": "Break-even-Verkaufspreis",
+      "reverse.invalid": "Zielmarge plus prozentuale Gebühren müssen unter 100 % bleiben, damit ein Preis vorgeschlagen werden kann.",
       "btn.reset": "Zurücksetzen",
       "btn.copy": "Zusammenfassung kopieren",
       "btn.copied": "Kopiert",
@@ -517,7 +589,11 @@
       "footer.contact": "Kontakt",
       "footer.disclaimer": "Nur Schätzungen — prüfe aktuelle Plattformgebühren, bevor du Preise setzt oder Werbung skalierst.",
       "cta.try": "Rechner testen",
-      "related.title": "Verwandte Leitfäden"
+      "related.title": "Verwandte Leitfäden",
+      "crumb.guide": "Leitfaden",
+      "crumb.company": "Unternehmen",
+      "page.title": "E-Commerce-Gewinnrechner für Shopify, TikTok Shop, Amazon FBA und Etsy | Store Profit Calc",
+      "page.description": "Kostenloser E-Commerce-Gewinnrechner. Schätze Nettogewinn, Marge, ROI und Break-even-ROAS für Shopify, TikTok Shop, Amazon FBA und Etsy mit editierbaren Gebührenvorgaben."
     },
     ja: {
       "skip.calculator": "計算機へスキップ",
@@ -563,6 +639,21 @@
       "fee.etsyPayment": "決済処理手数料 (%)",
       "fee.etsyPaymentFixed": "決済処理の固定手数料",
       "fee.etsyListing": "出品手数料",
+      "fee.etsyOffsite": "売上がEtsy Offsite Adsからの場合は、なし、12%、15%のいずれかを選んでください。EtsyはOffsite Ads手数料を1注文あたり$100までに制限しています。",
+      "fee.etsyOffsiteLabel": "Offsite Ads手数料",
+      "fee.etsyOffsiteNone": "なし",
+      "trust.checked": "手数料情報の最終確認：2026年12月",
+      "trust.shopify": "Shopifyの手数料",
+      "trust.tiktok": "TikTok Shopの販売手数料",
+      "trust.amazon": "Amazonの販売手数料",
+      "trust.fba": "Amazon FBAの手数料",
+      "trust.etsy": "Etsyの手数料",
+      "reverse.title": "目標利益率から価格を逆算",
+      "reverse.hint": "現在のコスト入力と選択中プラットフォームの手数料を使います。提案価格は返品前の純利益率を目標にします。",
+      "label.targetMargin": "目標純利益率 (%)",
+      "reverse.suggested": "提案販売価格",
+      "reverse.breakEven": "損益分岐販売価格",
+      "reverse.invalid": "目標利益率と割合手数料の合計が100%未満でないと、価格を提案できません。",
       "btn.reset": "リセット",
       "btn.copy": "概要をコピー",
       "btn.copied": "コピーしました",
@@ -646,11 +737,16 @@
       "footer.contact": "お問い合わせ",
       "footer.disclaimer": "数値は見積もりです。価格設定や広告拡大の前に最新のプラットフォーム手数料を確認してください。",
       "cta.try": "計算機を試す",
-      "related.title": "関連ガイド"
+      "related.title": "関連ガイド",
+      "crumb.guide": "ガイド",
+      "crumb.company": "サイト情報",
+      "page.title": "Shopify、TikTok Shop、Amazon FBA、Etsy向けEC利益計算機 | Store Profit Calc",
+      "page.description": "無料のEC利益計算機。Shopify、TikTok Shop、Amazon FBA、Etsyの純利益、利益率、ROI、損益分岐ROASを、編集可能な手数料プリセットで見積もれます。"
     }
   };
 
   const htmlLang = { en: "en", zh: "zh-CN", es: "es", de: "de", ja: "ja" };
+  const nativeNames = { en: "English", zh: "简体中文", es: "Español", de: "Deutsch", ja: "日本語" };
 
   function readLang() {
     try {
@@ -662,26 +758,61 @@
 
   let current = readLang();
 
-  function t(key) {
+  function lookup(key) {
     const table = dict[current] || dict.en;
-    return table[key] || dict.en[key] || key;
+    if (table && table[key]) return table[key];
+    if (dict.en && dict.en[key]) return dict.en[key];
+    return null;
+  }
+
+  function t(key) {
+    return lookup(key) || key;
+  }
+
+  function applyMeta() {
+    const title = lookup("page.title");
+    if (title) document.title = title;
+    const description = lookup("page.description");
+    if (description) {
+      const meta = document.querySelector('meta[name="description"]');
+      if (meta) meta.setAttribute("content", description);
+    }
   }
 
   function apply() {
     document.documentElement.lang = htmlLang[current] || "en";
     document.querySelectorAll("[data-i18n]").forEach(function (node) {
-      node.textContent = t(node.getAttribute("data-i18n"));
+      const value = lookup(node.getAttribute("data-i18n"));
+      if (value != null) node.textContent = value;
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function (node) {
+      const value = lookup(node.getAttribute("data-i18n-html"));
+      if (value != null) node.innerHTML = value;
     });
     document.querySelectorAll("[data-i18n-aria]").forEach(function (node) {
-      node.setAttribute("aria-label", t(node.getAttribute("data-i18n-aria")));
+      const value = lookup(node.getAttribute("data-i18n-aria"));
+      if (value != null) node.setAttribute("aria-label", value);
     });
+    applyMeta();
     const currentLabel = document.querySelector("[data-lang-current]");
-    if (currentLabel) currentLabel.textContent = current.toUpperCase();
+    if (currentLabel) currentLabel.textContent = nativeNames[current] || current.toUpperCase();
     document.querySelectorAll("[data-lang]").forEach(function (btn) {
       btn.setAttribute("aria-selected", btn.getAttribute("data-lang") === current ? "true" : "false");
     });
     updateFooterYear();
     window.dispatchEvent(new CustomEvent("spc:langchange", { detail: { lang: current } }));
+  }
+
+  function register(pageDict) {
+    if (!pageDict) return;
+    LANGS.forEach(function (lang) {
+      if (!pageDict[lang]) return;
+      dict[lang] = dict[lang] || {};
+      Object.keys(pageDict[lang]).forEach(function (key) {
+        dict[lang][key] = pageDict[lang][key];
+      });
+    });
+    if (document.readyState !== "loading") apply();
   }
 
   function setLang(lang) {
@@ -704,6 +835,7 @@
     t: t,
     apply: apply,
     setLang: setLang,
+    register: register,
     getLang: function () {
       return current;
     },
